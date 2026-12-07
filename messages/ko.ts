@@ -25,7 +25,7 @@ export const ko = {
   },
   common: {
     listen: "듣기",
-    tickets: "12.04 쇼케이스 예매",
+    tickets: "12.04 쇼케이스 기록",
     play: "재생",
     pause: "일시정지",
     titleTrack: "타이틀",
@@ -55,7 +55,7 @@ export const ko = {
     lead: "사람을 만나고, 이야기를 듣고,\n그 자리에서 노래를 만든다.",
     body: "2010년 수원의 공원에서 ‘단돈 1,000원’ 라면박스로 시작한 출장작곡이, 7년 함께한 밴드의 첫 정규앨범이 되었다. 여덟 곡에 걸쳐 포크와 블루스, 재즈가 번갈아 나온다.",
     ctaAlbum: "앨범 듣기",
-    ctaShow: "12.04 쇼케이스 예매",
+    ctaShow: "12.04 쇼케이스 기록",
     ticker: [
       "8 TRACKS",
       "45:05",
@@ -188,6 +188,7 @@ export const ko = {
     mapNaver: "네이버 지도",
     mapKakao: "카카오맵",
     onSaleNote: "온라인 예매는 공연 전날 자정에 마감됩니다. 티켓(QR)은 메일로 발송됩니다.",
+    pastShowNote: "12월 4일 공연은 관객 150여 명과 함께 끝났습니다. 현장 사진과 영상은 정리되는 대로 올립니다.",
     videosEyebrow: "영상",
     videosTitle: "무대 밖의 노래",
     videosNote:

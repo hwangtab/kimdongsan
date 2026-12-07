@@ -111,6 +111,7 @@ export default async function LivePage({
             </div>
           </dl>
 
+          {featured.status !== "past" && (
           <div className="mt-5">
             <p className="mono text-muted">{dict.live.prices}</p>
             <div className="mt-2 border-t border-line">
@@ -134,16 +135,23 @@ export default async function LivePage({
               ))}
             </div>
           </div>
+          )}
 
-          <a
-            href={ticketUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-ticket mt-5 w-full"
-          >
-            {dict.live.book}{" "}<span aria-hidden="true">↗</span>
-          </a>
-          <p className="mono mt-2 text-muted">{dict.live.onSaleNote}</p>
+          {featured.status === "on-sale" || featured.status === "sold-out" ? (
+            <>
+              <a
+                href={ticketUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ticket mt-5 w-full"
+              >
+                {dict.live.book}{" "}<span aria-hidden="true">↗</span>
+              </a>
+              <p className="mono mt-2 text-muted">{dict.live.onSaleNote}</p>
+            </>
+          ) : (
+            <p className="mono mt-5 text-muted">{dict.live.pastShowNote}</p>
+          )}
         </div>
       </section>
 

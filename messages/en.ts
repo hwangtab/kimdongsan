@@ -27,7 +27,7 @@ export const en: Dictionary = {
   },
   common: {
     listen: "Listen",
-    tickets: "Tickets for 12.04",
+    tickets: "See the 12.04 showcase",
     play: "Play",
     pause: "Pause",
     titleTrack: "Title",
@@ -57,7 +57,7 @@ export const en: Dictionary = {
     lead: "He meets a person, listens to their story,\nand makes a song on the spot.",
     body: "What began in 2010 in a Suwon park with a ramen box reading 'Songs commissioned — 1,000 won only' became the first album from a band that has played together for seven years. All eight tracks are played by four people — folk at the root, reaching into blues, jazz and rock.",
     ctaAlbum: "Listen to the album",
-    ctaShow: "Tickets for 12.04",
+    ctaShow: "See the 12.04 showcase",
     ticker: [
       "8 TRACKS",
       "45:05",
@@ -191,8 +191,8 @@ export const en: Dictionary = {
     techCta: "Request the rider",
     mapNaver: "Naver Map",
     mapKakao: "Kakao Map",
-    onSaleNote:
-      "Online sales close at midnight the day before the show. Tickets (QR) are sent by email.",
+    onSaleNote: "Online sales close at midnight the day before the show. Tickets (QR) are sent by email.",
+    pastShowNote: "The December 4 show closed with an audience of about 150. Photos and video from the night will be posted as they are prepared.",
     videosEyebrow: "Video",
     videosTitle: "Songs off the stage",
     videosNote:
