@@ -88,3 +88,61 @@ export const ARCHIVE: ArchivePhoto[] = [
     href: OM,
   },
 ];
+
+/**
+ * 2026 쇼케이스 실황 — 2026-12-04 청년문화공간 ju 다리소극장.
+ *
+ * 촬영 김한울. 사용 허락받음(2026-12-09 확인).
+ * 원본 5000px는 media-src/showcase-2026-12-04/에 있고 git 제외 대상이다.
+ * 웹에는 1400px·800px만 둔다.
+ */
+export const SHOWCASE_2026: ArchivePhoto[] = [
+  {
+    src: "/images/live/2026-12-04/showcase-031-1400.jpg",
+    width: 1400,
+    height: 1050,
+    alt: "붉은 셔츠를 입고 텔레캐스터를 연주하며 노래하는 김동산",
+    altEn: "Kim Dongsan singing and playing a Telecaster in a rust-coloured shirt",
+    caption: "발매 쇼케이스, 2026.12.04",
+    captionEn: "Release showcase, 4 December 2026",
+    credit: "김한울",
+    creditEn: "Kim Han-ul",
+    href: "",
+  },
+  {
+    src: "/images/live/2026-12-04/showcase-044-1400.jpg",
+    width: 1400,
+    height: 1050,
+    alt: "드럼·베이스·기타·키보드 네 사람이 함께 연주하는 무대",
+    altEn: "Four musicians on stage — drums, bass, guitar and keyboard",
+    caption: "네 사람이 전곡을 연주한다",
+    captionEn: "Four people play every track",
+    credit: "김한울",
+    creditEn: "Kim Han-ul",
+    href: "",
+  },
+  {
+    src: "/images/live/2026-12-04/showcase-017-1400.jpg",
+    width: 1400,
+    height: 1050,
+    alt: "눈을 감고 노래하는 김동산, 뒤로 드럼이 보인다",
+    altEn: "Kim Dongsan singing with his eyes closed, drums behind him",
+    caption: "발매 쇼케이스, 2026.12.04",
+    captionEn: "Release showcase, 4 December 2026",
+    credit: "김한울",
+    creditEn: "Kim Han-ul",
+    href: "",
+  },
+  {
+    src: "/images/live/2026-12-04/showcase-023-1400.jpg",
+    width: 1400,
+    height: 1050,
+    alt: "통기타를 잡고 눈을 감은 채 노래하는 김동산",
+    altEn: "Kim Dongsan singing with his eyes closed, acoustic guitar in hand",
+    caption: "통기타로 부른 곡",
+    captionEn: "Sung with an acoustic guitar",
+    credit: "김한울",
+    creditEn: "Kim Han-ul",
+    href: "",
+  },
+];

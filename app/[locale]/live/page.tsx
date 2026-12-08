@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SHOWS, SHOW_DETAILS } from "@/data/shows";
+import { SHOWCASE_2026 } from "@/data/archive";
 import { SITE } from "@/data/site";
 import { VIDEOS } from "@/data/videos";
 import { VideoEmbed } from "@/components/video-embed";
@@ -153,6 +155,40 @@ export default async function LivePage({
             <p className="mono mt-5 text-muted">{dict.live.pastShowNote}</p>
           )}
         </div>
+      </section>
+
+      <section className="mt-12">
+        <Prompt path="LIVE" label="dir 2026-12-04 *.jpg" />
+        <h2 className="text-mid mt-4 md:text-head">{dict.live.galleryTitle}</h2>
+        <p className="longform mt-3 max-w-2xl text-muted">
+          {dict.live.galleryNote}
+        </p>
+        <div className="mt-5 grid gap-6 sm:grid-cols-2">
+          {SHOWCASE_2026.slice(0, 4).map((photo) => (
+            <figure key={photo.src}>
+              <div
+                className="relative overflow-hidden border border-line"
+                style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+              >
+                <Image
+                  src={photo.src}
+                  alt={t(locale, { ko: photo.alt, en: photo.altEn })}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(min-width: 768px) 46vw, 92vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption className="mono mt-2 text-muted">
+                {t(locale, { ko: photo.caption, en: photo.captionEn })} ·{" "}
+                {t(locale, { ko: photo.credit, en: photo.creditEn })}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <Link href={`/${locale}/gallery`} className="btn btn-ghost mt-5">
+          {dict.gallery.title}{" "}<span aria-hidden="true">→</span>
+        </Link>
       </section>
 
       <section className="mt-10 grid gap-8 md:grid-cols-2 md:gap-10">

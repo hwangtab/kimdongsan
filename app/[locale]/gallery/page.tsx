@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ARCHIVE } from "@/data/archive";
+import { ARCHIVE, SHOWCASE_2026 } from "@/data/archive";
 import { JsonLd } from "@/components/json-ld";
 import { Prompt, Win } from "@/components/win";
 import { getDictionary, isLocale, t, type Locale } from "@/lib/i18n";
@@ -45,7 +45,7 @@ export default async function GalleryPage({
         <span className="sr-only">{dict.gallery.h1Note}</span>
       </h1>
       <p className="mono mt-2 text-muted">
-        ARCHIVE · 2018 · {ARCHIVE.length} FILES
+        ARCHIVE · 2018–2026 · {ARCHIVE.length + SHOWCASE_2026.length} FILES
       </p>
       <p className="longform mt-5 max-w-2xl text-muted">{dict.gallery.intro}</p>
       <p className="mono mt-3 max-w-2xl text-muted">{dict.gallery.creditNote}</p>
@@ -58,8 +58,24 @@ export default async function GalleryPage({
               right={`${photo.width}×${photo.height}`}
               bodyClassName="p-0"
             >
-              <a href={photo.href} target="_blank" rel="noreferrer" className="block">
-                {/* each photo keeps its own ratio instead of a forced 4:3 crop */}
+              {photo.href ? (
+                <a href={photo.href} target="_blank" rel="noreferrer" className="block">
+                  {/* each photo keeps its own ratio instead of a forced 4:3 crop */}
+                  <div
+                    className="relative overflow-hidden"
+                    style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={t(locale, { ko: photo.alt, en: photo.altEn })}
+                      width={photo.width}
+                      height={photo.height}
+                      sizes="(min-width: 768px) 46vw, 92vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </a>
+              ) : (
                 <div
                   className="relative overflow-hidden"
                   style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
@@ -73,27 +89,71 @@ export default async function GalleryPage({
                     className="h-full w-full object-cover"
                   />
                 </div>
-              </a>
+              )}
             </Win>
             <figcaption className="mt-2">
               <p className="longform">
                 {t(locale, { ko: photo.caption, en: photo.captionEn })}
               </p>
               <p className="mono mt-1 text-muted">
-                <a
-                  href={photo.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-underline"
-                >
-                  {t(locale, { ko: photo.credit, en: photo.creditEn })}
-                </a>
-                <span aria-hidden="true" className="ml-2">↗</span>
+                {photo.href ? (
+                  <a
+                    href={photo.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-underline"
+                  >
+                    {t(locale, { ko: photo.credit, en: photo.creditEn })}
+                  </a>
+                ) : (
+                  t(locale, { ko: photo.credit, en: photo.creditEn })
+                )}
               </p>
             </figcaption>
           </figure>
         ))}
       </div>
+
+      <section className="mt-14 border-t border-line pt-8">
+        <Prompt path="PHOTO" label="dir /2026-12-04 *.jpg" />
+        <h2 className="text-mid mt-3 md:text-head">{dict.gallery.showcaseTitle}</h2>
+        <p className="longform mt-3 max-w-2xl text-muted">
+          {dict.gallery.showcaseIntro}
+        </p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {SHOWCASE_2026.map((photo, i) => (
+            <figure key={photo.src}>
+              <Win
+                label={`SHOWCASE_${String(i + 1).padStart(2, "0")}.JPG`}
+                right={`${photo.width}×${photo.height}`}
+                bodyClassName="p-0"
+              >
+                <div
+                  className="relative overflow-hidden"
+                  style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={t(locale, { ko: photo.alt, en: photo.altEn })}
+                    width={photo.width}
+                    height={photo.height}
+                    sizes="(min-width: 768px) 46vw, 92vw"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </Win>
+              <figcaption className="mt-2">
+                <p className="longform">
+                  {t(locale, { ko: photo.caption, en: photo.captionEn })}
+                </p>
+                <p className="mono mt-1 text-muted">
+                  {t(locale, { ko: photo.credit, en: photo.creditEn })}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

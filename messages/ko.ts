@@ -189,6 +189,8 @@ export const ko = {
     mapKakao: "카카오맵",
     onSaleNote: "온라인 예매는 공연 전날 자정에 마감됩니다. 티켓(QR)은 메일로 발송됩니다.",
     pastShowNote: "12월 4일 공연은 관객 150여 명과 함께 끝났습니다. 현장 사진과 영상은 정리되는 대로 올립니다.",
+    galleryTitle: "쇼케이스 사진",
+    galleryNote: "2026년 12월 4일 청년문화공간 ju 다리소극장. 관객 150여 명이 함께한 발매 쇼케이스의 기록. 촬영 김한울.",
     videosEyebrow: "영상",
     videosTitle: "무대 밖의 노래",
     videosNote:
@@ -258,7 +260,9 @@ export const ko = {
     creditNote:
       "사진 사용 허락을 받았습니다. 이미지 아래에 출처를 표기했고, 원문 기사로 연결됩니다.",
     source: "원문 보기",
-  },
+    showcaseTitle: "2026 쇼케이스",
+    showcaseIntro:
+      "2026년 12월 4일 청년문화공간 ju 다리소극장. 정규 1집 발매 쇼케이스에 관객 150여 명이 함께했다. 촬영 김한울.",  },
   contact: {
     eyebrow: "문의",
     title: "공연과 인터뷰",

@@ -193,6 +193,8 @@ export const en: Dictionary = {
     mapKakao: "Kakao Map",
     onSaleNote: "Online sales close at midnight the day before the show. Tickets (QR) are sent by email.",
     pastShowNote: "The December 4 show closed with an audience of about 150. Photos and video from the night will be posted as they are prepared.",
+    galleryTitle: "From the showcase",
+    galleryNote: "Youth Culture Space ju, 4 December 2026 — the release showcase, with about 150 people in the room. Photographs by Kim Han-ul.",
     videosEyebrow: "Video",
     videosTitle: "Songs off the stage",
     videosNote:
@@ -263,7 +265,9 @@ export const en: Dictionary = {
     creditNote:
       "Used with permission. Each image is credited below and links to the original article.",
     source: "View original",
-  },
+    showcaseTitle: "The 2026 showcase",
+    showcaseIntro:
+      "Youth Culture Space ju, Seoul, 4 December 2026. About 150 people came to the release showcase. Photographs by Kim Han-ul.",  },
   contact: {
     eyebrow: "Contact",
     title: "Shows and interviews",
