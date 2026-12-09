@@ -7,6 +7,7 @@ export type Track = {
   slug: string;
   title: string;
   titleEn: string;
+  titleJa: string;
   duration: string;
   instrumental?: boolean;
   titleTrack?: boolean;
@@ -14,32 +15,40 @@ export type Track = {
   previewStart: number;
   note: string;
   noteEn: string;
+  noteJa: string;
   /* 차림표(메뉴판) 열 — 재료는 사연의 주인 대신 장소·공동체로, 조리는 그 곡이
      만들어진 방식으로 적는다. 사람 이름은 넣지 않는다. */
   ingredient: string;
   ingredientEn: string;
+  ingredientJa: string;
   method: string;
   methodEn: string;
+  methodJa: string;
   lyricExcerpt: string[];
   lyricExcerptEn: string[];
   lyrics: string[];
   creditsKo: string[];
   creditsEn: string[];
+  creditsJa: string[];
 };
 
 export const ALBUM = {
   title: "김동산과 블루이웃",
   titleEn: "Kim Dongsan & Blueeewoot",
+  titleJa: "キム・ドンサンとブルーイーウット",
   type: "정규 1집",
   typeEn: "Studio album",
+  typeJa: "1stアルバム",
   releaseDate: "2026-11-17",
   releaseLabel: "2026.11.17",
   label: "애프터눈",
   labelEn: "Afternoon",
+  labelJa: "アフタヌーン",
   distributor: "애프터눈",
   agency: "김동산",
   genre: "록 / 포크·블루스",
   genreEn: "Rock / Folk & Blues",
+  genreJa: "ロック / フォーク・ブルース",
   runtime: "45:05",
   trackCount: 8,
   cover: "/images/album/cover-2000.jpg",
@@ -68,6 +77,7 @@ export const TRACKS: Track[] = [
     slug: "hwandae",
     title: "환대",
     titleEn: "Welcome",
+    titleJa: "歓待",
     duration: "5:10",
     instrumental: true,
     audio: "/audio/preview/01.m4a",
@@ -75,10 +85,14 @@ export const TRACKS: Track[] = [
     note: "가사 없이 앨범을 여는 연주. 누군가 들어오기를 기다리는 방의 공기로 앨범이 시작된다.",
     noteEn:
       "An instrumental to open the album. It starts in the air of a room waiting for someone to walk in.",
+    noteJa:
+      "歌詞なしでアルバムを開く演奏。誰かが入ってくるのを待つ部屋の空気でアルバムが始まる。",
     ingredient: "—",
     ingredientEn: "—",
+    ingredientJa: "—",
     method: "앨범을 여는 연주",
     methodEn: "An instrumental to open the album",
+    methodJa: "アルバムを開く演奏",
     lyricExcerpt: [],
     lyricExcerptEn: [],
     lyrics: [],
@@ -87,22 +101,31 @@ export const TRACKS: Track[] = [
       "Electric, steel, classical and pedal steel guitar — Kim Dongsan",
       "Mixed by Choi Seong-jun @801studio",
     ],
+    creditsJa: [
+      "エレキギター・スチールギター・クラシックギター・ペダルスチール キム・ドンサン",
+      "ミックス チェ・ソンジュン @801studio",
+    ],
   },
   {
     no: 2,
     slug: "money-cannot-buy",
     title: "돈으로 살 수 없는 것",
     titleEn: "What Money Cannot Buy",
+    titleJa: "お金では買えないもの",
     duration: "5:36",
     audio: "/audio/preview/02.m4a",
     previewStart: 41,
     note: "서촌 체부동의 족발집 ‘궁중족발’. 사장 윤경자·김우식 부부에 따르면 2016년 새 건물주가 보증금 3,000만 원·월세 297만 원이던 조건을 보증금 1억 원·월세 1,200만 원으로 올리라고 했다. 부부는 가게를 비우지 않았다. 2017년 10월부터 이듬해 6월까지 강제집행이 열두 번 있었고, 두 번째 집행에서 김우식의 왼손 손가락 네 개가 부분 절단됐다. 음악가가 기타를 치고 시인과 신학생, 여성들, 다른 상인들이 밤마다 가게를 지켰다. 김동산은 2018년 2월 그 가게에서 이 노래를 녹음했다. 건물을 팔아 얻은 돈으로도 이길 수 없었던 마음 하나를 노래한다.",
     noteEn:
       "A pork-trotter restaurant in Seochon called Gungjung Jokbal. According to its owners, Yoon Kyung-ja and Kim Woo-sik, the new landlord raised their deposit from ₩30 million to ₩100 million and their monthly rent from ₩2.97 million to ₩12 million in 2016. The couple refused to leave. Twelve forced evictions followed between October 2017 and June 2018; during the second, four of Kim's fingers on his left hand were partly severed. Musicians played, poets and seminary students and women and neighbouring shopkeepers kept the restaurant occupied at night. Kim Dongsan recorded the song there in February 2018. It is about the one thing the sale of a building could not buy.",
+    noteJa:
+      "西村チェブドンの焼肉店「クンジュンジョクパル」。店主のユン・ギョンジャとキム・ウシク夫妻によれば、2016年に新しい建物の持ち主が保証金3,000万ウォン・家賃297万ウォンだった条件を、保証金1億ウォン・家賃1,200万ウォンに上げるよう要求した。夫妻は店を明け渡さなかった。2017年10月から翌年6月まで強制執行が12回あり、2回目の執行でキム・ウシクの左手の指4本が部分切断された。ミュージシャンがギターを弾き、詩人と神学生、女性たち、他の商店主たちが毎晩店を守った。キム・ドンサンは2018年2月、その店でこの歌を録音した。建物を売って得た金でも超えられなかった心ひとつを歌う。",
     ingredient: "서촌의 족발집",
     ingredientEn: "A pork-trotter restaurant in Seochon",
+    ingredientJa: "西村の焼肉店",
     method: "그 자리에서 즉흥",
     methodEn: "Written there and then",
+    methodJa: "その場で即興",
     lyricExcerpt: [
       "그가 길고 긴 잠에 들기 전엔 알 수 있을까?",
       "세상에 돈으로도 살 수 없는 게 있다는 걸",
@@ -140,22 +163,31 @@ export const TRACKS: Track[] = [
       "Alto saxophone — Kim Seong-wan · Trumpet — Brian Shin",
       "Mixed by Choi Seong-jun @801studio",
     ],
+    creditsJa: [
+      "アルトサックス キム・ソンワン · トランペット ブライアン・シン",
+      "ミックス チェ・ソンジュン @801studio",
+    ],
   },
   {
     no: 3,
     slug: "janapam-blues",
     title: "자나팜 블루스",
     titleEn: "Janapam Blues",
+    titleJa: "ジャナパム・ブルース",
     duration: "6:42",
     audio: "/audio/preview/03.m4a",
     previewStart: 286,
     note: "불안을 낮추는 약의 이름을 제목으로 삼은 블루스. 나약해진 마음, 끊이지 않는 기억, 천장만 바라보는 하루. 탓하지 않고 곁에 앉아 주는 곡이다.",
     noteEn:
       "A blues named after a tranquilliser. A will that has gone soft, memories that arrive uninvited, an afternoon spent staring at the ceiling. The song does not scold; it sits down beside you.",
+    noteJa:
+      "不安を和らげる薬の名前をタイトルにしたブルース。弱った心、絶えない記憶、天井だけを見る一日。責めずに、そばに座ってくれる曲。",
     ingredient: "천장만 바라보는 하루",
     ingredientEn: "An afternoon spent staring at the ceiling",
+    ingredientJa: "天井だけを見る一日",
     method: "탓하지 않고 옆에 앉아서",
     methodEn: "Sitting down beside it, without blame",
+    methodJa: "責めずにそばに座って",
     lyricExcerpt: [
       "자유론 영혼 나약한 의지",
       "그 강했던 몸도 망가져",
@@ -195,12 +227,17 @@ export const TRACKS: Track[] = [
       "Alto saxophone — Kim Seong-wan",
       "Mixed by Choi Seong-jun @801studio",
     ],
+    creditsJa: [
+      "アルトサックス キム・ソンワン",
+      "ミックス チェ・ソンジュン @801studio",
+    ],
   },
   {
     no: 4,
     slug: "time",
     title: "시간",
     titleEn: "Time",
+    titleJa: "時間",
     duration: "5:42",
     titleTrack: true,
     audio: "/audio/preview/04.m4a",
@@ -208,10 +245,14 @@ export const TRACKS: Track[] = [
     note: "석관시장 골목 시계방의 노장인. 1930년에 태어난 시계 수리공의 생애를 시계추처럼 따라간다. 강화 교동에서 바라보이는 황해 연백, 전쟁, 보위부, 미 8240 켈로부대, 양구의 시계방, 석관동. 한 기술자가 시간을 따라 흘러온 이야기.",
     noteEn:
       "The old watchmaker in a Seokgwan Market alley. The life of a repairman born in 1930, followed like a pendulum: Hwanghae across the water from Ganghwa, the war, a prison, the US 8240th Kello base, a clock shop in Yanggu, a room in Seokgwan-dong. A technician's story, told as time carried him along.",
+    noteJa:
+      "ソクグァン市場の路地の時計店の老主人。1930年生まれの時計修理職人の生涯を振り子のようにたどる。江華・校洞から望む黄海・延白、戦争、保衛部、米8240ケロ部隊、楊口の時計店、ソクグァン洞。一人の技術者が時間に沿って流れてきた物語。",
     ingredient: "석관시장 시계방",
     ingredientEn: "A clock shop in Seokgwan Market",
+    ingredientJa: "ソクグァン市場の時計店",
     method: "인터뷰와 두 시간의 작업",
     methodEn: "An interview and two hours of work",
+    methodJa: "インタビューと2時間の作業",
     lyricExcerpt: [
       "시간이 흘러가서 당신과 함께 고향을 보며 잠들 날이 멀지 않았소",
       "내게 시간은 음 ... 그렇게 별 이유없이 흘러 간다네",
@@ -265,22 +306,31 @@ export const TRACKS: Track[] = [
       "Double bass — Jung Su-min · Tenor saxophone — Jonathan Schou",
       "Mixed by Hwang Kyungha @Studio Nol",
     ],
+    creditsJa: [
+      "ダブルベース チョン・スミン · テナーサックス ジョナサン・ショウ",
+      "ミックス ファン・ギョンハ @Studio Nol",
+    ],
   },
   {
     no: 5,
     slug: "a-song-looking-back",
     title: "되돌아보는 노래",
     titleEn: "A Song Looking Back",
+    titleJa: "振り返る歌",
     duration: "4:43",
     audio: "/audio/preview/05.m4a",
     previewStart: 107,
     note: "2007년 삼성 비자금 의혹을 폭로한 김용철 변호사의 사연으로 만든 곡이다. 폭로 뒤 그에게 돌아온 것은 ‘배신자’라는 말, 집까지 따라붙는 사람들, 고립이었다. 큰일을 겪은 뒤의 공포와 고독. 말은 할 수 있었지만 대화는 할 수 없던 시간. 그 시간을 견디게 한 누군가를 ‘친구’라 부르고, 끝내 ‘우리’라 부른다.",
     noteEn:
       "Made from the story of Kim Yong-cheol, the lawyer who exposed Samsung's slush-fund scandal in 2007. What followed the disclosure was the word 'traitor', people tailing him to his home, and isolation. Fear and solitude after something enormous. A time when he could speak but could not converse. The presence that carried him through is called a friend, and finally, 'we'.",
+    noteJa:
+      "大きな出来事を経験した後の恐怖と孤独。話すことはできても対話はできなかった時間。その時間を耐えさせた誰かを「友」と呼び、最後には「私たち」と呼ぶ。",
     ingredient: "큰일을 겪은 뒤의 고독",
     ingredientEn: "Solitude after something enormous",
+    ingredientJa: "大きな出来事の後の孤独",
     method: "혼자에서 우리로",
     methodEn: "From alone to us",
+    methodJa: "ひとりから私たちへ",
     lyricExcerpt: [
       "오 그렇다면 나는 당신을",
       "친구라고 부르겠소",
@@ -320,12 +370,16 @@ export const TRACKS: Track[] = [
     ],
     creditsKo: ["믹스 황경하 @Studio Nol"],
     creditsEn: ["Mixed by Hwang Kyungha @Studio Nol"],
+    creditsJa: [
+      "ミックス ファン・ギョンハ @Studio Nol",
+    ],
   },
   {
     no: 6,
     slug: "yangpyeong-bier-singer",
     title: "양평상여소리꾼 노래",
     titleEn: "The Yangpyeong Bier-Singer's Song",
+    titleJa: "楊平の喪輿歌い手の歌",
     duration: "6:05",
     titleTrack: true,
     audio: "/audio/preview/06.m4a",
@@ -333,10 +387,14 @@ export const TRACKS: Track[] = [
     note: "아홉 살에 할아버지의 상여 소리를 듣고 귀에 담아 둔 사람이, 스물넷에 요령과 북을 잡고 열두 대문 가는 길을 부른다. 양평 상여소리꾼의 구술 생애가 전통 상여소리 위에 얹힌다.",
     noteEn:
       "At nine he heard his grandfather's funeral song and kept it in his ear. At twenty-four he took up the bell and drum and sang the road through twelve gates. An oral history of a Yangpyeong bier singer, set against the traditional funeral song.",
+    noteJa:
+      "9歳で祖父の喪輿の歌を聴いて耳に納めた人が、24歳で鈴と太鼓を手に取り、十二の門へ行く道を歌う。楊平の喪輿歌い手の口述の人生が、伝統的な喪輿歌の上に重なる。",
     ingredient: "양평의 상여소리꾼",
     ingredientEn: "A bier singer in Yangpyeong",
+    ingredientJa: "楊平の喪輿歌い手",
     method: "구술 생애를 한 곡에 얹어",
     methodEn: "An oral life, set in one song",
+    methodJa: "口述の人生を一つの歌に",
     lyricExcerpt: [
       "아홉살 때 할아버지 상여나가는 소리",
       "나 귀에 담아뒀다가",
@@ -415,22 +473,31 @@ export const TRACKS: Track[] = [
       "Alto saxophone — Kim Seong-wan",
       "Mixed by Choi Seong-jun @801studio",
     ],
+    creditsJa: [
+      "アルトサックス キム・ソンワン",
+      "ミックス チェ・ソンジュン @801studio",
+    ],
   },
   {
     no: 7,
     slug: "mulgyeol",
     title: "물결",
     titleEn: "Ripples",
+    titleJa: "波紋",
     duration: "5:15",
     audio: "/audio/preview/07.m4a",
     previewStart: 172,
     note: "2010년 수원의 한 공원에서 부른 반핵 노래. 2024년 싱글로 먼저 나왔고, 이번 앨범에서 강가 히말라야의 목소리를 더해 다시 나온다. 싱글의 코러스는 세민이 맡았다. 노래도 눈물도 같은 물결 속으로 간다.",
     noteEn:
       "An anti-nuclear song first sung in a Suwon park in 2010. It came out as a single in 2024, with Semin on harmony, and returns here with Gangga Himalaya's voice. The song and the tears go into the same ripple.",
+    noteJa:
+      "2010年、水原のある公園で歌った反核の歌。2024年にシングルとして先に出て、今回のアルバムではカンガ・ヒマラヤの声を加えて再び流れる。シングルのコーラスはセミンが担当した。歌も涙も同じ波の中へ。",
     ingredient: "2010년 수원의 공원",
     ingredientEn: "A park in Suwon, 2010",
+    ingredientJa: "2010年、水原の公園",
     method: "16년 뒤 다시 흐름",
     methodEn: "Rising again sixteen years on",
+    methodJa: "16年を経て再び流れる",
     lyricExcerpt: [
       "얼마나 울고 내가 울고 또 울어야",
       "내 안의 당신을 만나게 될까",
@@ -479,22 +546,31 @@ export const TRACKS: Track[] = [
       "Featured vocal — Gangga Himalaya",
       "Mixed by Choi Seong-jun @801studio",
     ],
+    creditsJa: [
+      "ボーカル・フィーチャリング カンガ・ヒマラヤ",
+      "ミックス チェ・ソンジュン @801studio",
+    ],
   },
   {
     no: 8,
     slug: "a-song-looking-back-reprise",
     title: "되돌아 보는 노래 (Reprise)",
     titleEn: "A Song Looking Back (Reprise)",
+    titleJa: "振り返る歌（Reprise）",
     duration: "5:53",
     audio: "/audio/preview/08.m4a",
     previewStart: 253,
     note: "앨범의 다섯 번째 곡을 혼 섹션과 함께 다시 연다. Jonathan Schou의 편곡으로, 혼자 부른 노래를 여럿이 함께 부른다.",
     noteEn:
       "The fifth song opens again, this time with a horn section. In Jonathan Schou's arrangement, the whole band sings what began alone.",
+    noteJa:
+      "アルバムの5曲目をホーン・セクションとともに開き直す。ジョナサン・ショウの編曲で、ひとりで歌った歌を何人もが一緒に歌う。",
     ingredient: "다섯 번째 곡",
     ingredientEn: "The fifth song",
+    ingredientJa: "5曲目",
     method: "혼 섹션으로 다시 연다",
     methodEn: "Opened again with a horn section",
+    methodJa: "ホーン・セクションで開き直す",
     lyricExcerpt: [
       "오 그렇다면 나는 당신을",
       "친구라고 부르겠소",
@@ -540,6 +616,11 @@ export const TRACKS: Track[] = [
       "Alto saxophone — Kim Seong-wan · Trumpet — Brian Shin",
       "Mixed by Choi Seong-jun @801studio",
     ],
+    creditsJa: [
+      "ホーン・セクション編曲 ジョナサン・ショウ",
+      "アルトサックス キム・ソンワン · トランペット ブライアン・シン",
+      "ミックス チェ・ソンジュン @801studio",
+    ],
   },
 ];
 
@@ -548,6 +629,7 @@ export const CREDITS = [
     group: "Album",
     ko: ["All lyrics, composed & arranged by 김동산", "Produced by 김동산"],
     en: ["All lyrics, composed & arranged by Kim Dongsan", "Produced by Kim Dongsan"],
+    ja: ["作詞・作曲・編曲 キム・ドンサン", "プロデュース キム・ドンサン"],
   },
   {
     group: "Band",
@@ -562,6 +644,12 @@ export const CREDITS = [
       "Electric piano, Hammond organ — Ryu Jun-cheol",
       "Electric bass — Lee In-woo",
       "Drums — Kim Ye-jun",
+    ],
+    ja: [
+      "ボーカル、エレキ／スチール／クラシック／ペダルスチールギター、ハーモニカ — キム・ドンサン",
+      "エレキピアノ、ハモンドオルガン — リュ・ジュンチョル",
+      "エレキベース — イ・イヌ",
+      "ドラム — キム・イェジュン",
     ],
   },
   {
@@ -584,6 +672,15 @@ export const CREDITS = [
       "Trumpet — Brian Shin (tracks 2, 8)",
       "Horn section arranged by Jonathan Schou (track 8)",
     ],
+    ja: [
+      "ボーカル・フィーチャリング — カンガ・ヒマラヤ（7曲目）",
+      "コーラス — クォン・ヘリ、ナムス、ウォンニ、ユン・スン、ホ・ジョンヒョク",
+      "ダブルベース — チョン・スミン（4曲目）",
+      "テナーサックス — ジョナサン・ショウ（4曲目）",
+      "アルトサックス — キム・ソンワン（2、3、8曲目）",
+      "トランペット — ブライアン・シン（2、8曲目）",
+      "ホーン・セクション編曲 ジョナサン・ショウ（8曲目）",
+    ],
   },
   {
     group: "Studio",
@@ -598,6 +695,12 @@ export const CREDITS = [
       "Mixed by Hwang Kyungha (tracks 4, 5) @Studio Nol",
       "Mastered by Lee Jae-soo @Sonority Mastering Studio",
       "Recorded at Music Station 1939, 801studio, Studio Nol, ACME Studio",
+    ],
+    ja: [
+      "ミックス チェ・ソンジュン（1、2、3、6、7、8曲目）@801studio",
+      "ミックス ファン・ギョンハ（4、5曲目）@Studio Nol",
+      "マスタリング イ・ジェス @Sonority Mastering Studio",
+      "録音 音楽駅1939、801studio、Studio Nol、ACME Studio",
     ],
   },
 ];

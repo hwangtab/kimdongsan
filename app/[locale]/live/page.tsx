@@ -9,7 +9,13 @@ import { VIDEOS } from "@/data/videos";
 import { VideoEmbed } from "@/components/video-embed";
 import { JsonLd } from "@/components/json-ld";
 import { Prompt, Win } from "@/components/win";
-import { getDictionary, isLocale, t, type Locale } from "@/lib/i18n";
+import {
+  field,
+  getDictionary,
+  isLocale,
+  t,
+  type Locale,
+} from "@/lib/i18n";
 import { liveGraph } from "@/lib/schema";
 import { OG_IMAGES, pageMetadata } from "@/lib/seo";
 
@@ -41,7 +47,7 @@ export default async function LivePage({
   const dict = getDictionary(locale);
   const featured = SHOWS.find((show) => show.featured)!;
   const past = SHOWS.filter((show) => !show.featured);
-  const ticketUrl = locale === "ko" ? SITE.showUrl : SITE.showUrlEn;
+  const ticketUrl = locale === "en" ? SITE.showUrlEn : SITE.showUrl;
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-6 md:px-8 md:py-8">
@@ -53,7 +59,7 @@ export default async function LivePage({
         <span className="sr-only">{dict.live.h1Note}</span>
       </h1>
       <p className="mono mt-2 text-muted">
-        {featured.dateLabel} · {t(locale, { ko: featured.venue, en: featured.venueEn })}
+        {featured.dateLabel} · {t(locale, { ko: featured.venue, en: featured.venueEn, ja: featured.venueJa })}
       </p>
 
       <section className="mt-6 grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
@@ -63,7 +69,9 @@ export default async function LivePage({
             alt={
               locale === "ko"
                 ? "2026년 12월 4일 청년문화공간 ju에서 열리는 김동산과 블루이웃 정규 1집 발매 쇼케이스 포스터"
-                : "Poster for Kim Dongsan & Blueeewoot's album release showcase at Youth Culture Space ju, December 4, 2026"
+                : locale === "ja"
+                  ? "2026年12月4日、青年文化空間 juで開かれるキム・ドンサンとブルーイーウット 1stアルバム発売ショーケースのポスター"
+                  : "Poster for Kim Dongsan & Blueeewoot's album release showcase at Youth Culture Space ju, December 4, 2026"
             }
             width={1800}
             height={2250}
@@ -82,13 +90,14 @@ export default async function LivePage({
               {t(locale, {
                 ko: featured.statusLabel!,
                 en: featured.statusLabelEn!,
+                ja: featured.statusLabelJa!,
               })}
             </span>
           </div>
 
           <p className="text-head mt-4 leading-none text-ticket md:text-hero">12.04</p>
           <h2 className="text-mid mt-3 leading-tight">
-            {t(locale, { ko: featured.title, en: featured.titleEn })}
+            {t(locale, { ko: featured.title, en: featured.titleEn, ja: featured.titleJa })}
           </h2>
 
           <dl className="mono mt-5 space-y-1 border-t border-line pt-4">
@@ -100,12 +109,12 @@ export default async function LivePage({
             </div>
             <div className="grid grid-cols-[88px_1fr] gap-4">
               <dt className="text-muted">{dict.live.time}</dt>
-              <dd>{t(locale, { ko: featured.time!, en: featured.timeEn! })}</dd>
+              <dd>{t(locale, { ko: featured.time!, en: featured.timeEn!, ja: featured.timeJa! })}</dd>
             </div>
             <div className="grid grid-cols-[88px_1fr] gap-4">
               <dt className="text-muted">{dict.live.venue}</dt>
               <dd>
-                {t(locale, { ko: featured.venue, en: featured.venueEn })}
+                {t(locale, { ko: featured.venue, en: featured.venueEn, ja: featured.venueJa })}
                 <span className="mt-1 block text-muted">
                   {dict.live.venueAddress}
                 </span>
@@ -123,14 +132,14 @@ export default async function LivePage({
                   className="flex items-baseline justify-between border-b border-line py-2"
                 >
                   <span className="mono text-muted">
-                    {t(locale, { ko: price.label, en: price.labelEn })}
+                    {t(locale, { ko: price.label, en: price.labelEn, ja: price.labelJa })}
                   </span>
                   <span className="flex items-baseline gap-4">
                     <span>
-                      {t(locale, { ko: price.price, en: price.priceEn })}
+                      {t(locale, { ko: price.price, en: price.priceEn, ja: price.priceJa })}
                     </span>
                     <span className="mono w-20 text-right text-muted">
-                      {t(locale, { ko: price.state, en: price.stateEn })}
+                      {t(locale, { ko: price.state, en: price.stateEn, ja: price.stateJa })}
                     </span>
                   </span>
                 </div>
@@ -172,7 +181,7 @@ export default async function LivePage({
               >
                 <Image
                   src={photo.src}
-                  alt={t(locale, { ko: photo.alt, en: photo.altEn })}
+                  alt={t(locale, { ko: photo.alt, en: photo.altEn, ja: photo.altJa })}
                   width={photo.width}
                   height={photo.height}
                   sizes="(min-width: 768px) 46vw, 92vw"
@@ -180,8 +189,8 @@ export default async function LivePage({
                 />
               </div>
               <figcaption className="mono mt-2 text-muted">
-                {t(locale, { ko: photo.caption, en: photo.captionEn })} ·{" "}
-                {t(locale, { ko: photo.credit, en: photo.creditEn })}
+                {t(locale, { ko: photo.caption, en: photo.captionEn, ja: photo.captionJa })} ·{" "}
+                {t(locale, { ko: photo.credit, en: photo.creditEn, ja: photo.creditJa })}
               </figcaption>
             </figure>
           ))}
@@ -195,7 +204,7 @@ export default async function LivePage({
         <div>
           <p className="mono text-ink">{dict.live.cast}</p>
           <ul className="longform mt-2 space-y-1 border-t border-line pt-3">
-            {(locale === "ko" ? SHOW_DETAILS.castKo : SHOW_DETAILS.castEn).map(
+            {field(locale, SHOW_DETAILS.castKo, SHOW_DETAILS.castEn, SHOW_DETAILS.castJa).map(
               (line) => (
                 <li key={line}>{line}</li>
               ),
@@ -205,7 +214,7 @@ export default async function LivePage({
         <div>
           <p className="mono text-ink">{dict.live.notes}</p>
           <p className="longform mt-2 border-t border-line pt-3 text-muted">
-            {t(locale, { ko: featured.note, en: featured.noteEn })}
+            {t(locale, { ko: featured.note, en: featured.noteEn, ja: featured.noteJa })}
           </p>
         </div>
       </section>
@@ -223,13 +232,13 @@ export default async function LivePage({
                 {show.dateLabel}
               </time>
               <div>
-                <p>{t(locale, { ko: show.title, en: show.titleEn })}</p>
+                <p>{t(locale, { ko: show.title, en: show.titleEn, ja: show.titleJa })}</p>
                 <p className="mono mt-1 text-muted">
-                  {t(locale, { ko: show.venue, en: show.venueEn })}
+                  {t(locale, { ko: show.venue, en: show.venueEn, ja: show.venueJa })}
                 </p>
               </div>
               <p className="mono text-muted md:text-right">
-                {t(locale, { ko: show.city, en: show.cityEn })}
+                {t(locale, { ko: show.city, en: show.cityEn, ja: show.cityJa })}
               </p>
             </div>
           ))}
@@ -244,17 +253,17 @@ export default async function LivePage({
             <div key={video.id}>
               <VideoEmbed
                 id={video.id}
-                title={t(locale, { ko: video.title, en: video.titleEn })}
+                title={t(locale, { ko: video.title, en: video.titleEn, ja: video.titleJa })}
                 playLabel={dict.common.play}
                 watchLabel={dict.live.watchOnYouTube}
               />
-              <p className="mt-3">{t(locale, { ko: video.title, en: video.titleEn })}</p>
+              <p className="mt-3">{t(locale, { ko: video.title, en: video.titleEn, ja: video.titleJa })}</p>
               <p className="mono mt-1 text-muted">
                 {video.date ? `${video.date} · ` : ""}
-                {t(locale, { ko: video.venue, en: video.venueEn })}
+                {t(locale, { ko: video.venue, en: video.venueEn, ja: video.venueJa })}
               </p>
               <p className="longform mt-2 text-muted">
-                {t(locale, { ko: video.note, en: video.noteEn })}
+                {t(locale, { ko: video.note, en: video.noteEn, ja: video.noteJa })}
               </p>
             </div>
           ))}

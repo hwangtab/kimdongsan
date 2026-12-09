@@ -36,7 +36,8 @@ export default async function PressPage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const dict = getDictionary(locale);
-  const bio = locale === "ko" ? BIOS.ko : BIOS.en;
+  const bio =
+    locale === "ko" ? BIOS.ko : locale === "ja" ? BIOS.ja : BIOS.en;
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-6 md:px-8 md:py-8">
@@ -91,15 +92,15 @@ export default async function PressPage({
         <CopyBio
           bios={[
             {
-              label: locale === "ko" ? "짧게" : "Short",
+              label: locale === "ko" ? "짧게" : locale === "ja" ? "短め" : "Short",
               text: bio.short,
             },
             {
-              label: locale === "ko" ? "중간" : "Medium",
+              label: locale === "ko" ? "중간" : locale === "ja" ? "中くらい" : "Medium",
               text: bio.medium,
             },
             {
-              label: locale === "ko" ? "길게" : "Long",
+              label: locale === "ko" ? "길게" : locale === "ja" ? "長め" : "Long",
               text: bio.long,
             },
           ]}
@@ -118,7 +119,7 @@ export default async function PressPage({
               className="flex flex-col border-b border-line p-4 last:border-b-0 md:even:border-l md:[&:nth-last-child(-n+2)]:border-b-0"
             >
               <blockquote className="longform flex-1">
-                “{t(locale, { ko: quote.text, en: quote.textEn })}”
+                “{t(locale, { ko: quote.text, en: quote.textEn, ja: quote.textJa })}”
               </blockquote>
               <figcaption className="mono mt-3 text-muted">
                 {quote.url ? (
@@ -128,10 +129,10 @@ export default async function PressPage({
                     rel="noreferrer"
                     className="link-underline"
                   >
-                    {t(locale, { ko: quote.source, en: quote.sourceEn })}
+                    {t(locale, { ko: quote.source, en: quote.sourceEn, ja: quote.sourceJa })}
                   </a>
                 ) : (
-                  t(locale, { ko: quote.source, en: quote.sourceEn })
+                  t(locale, { ko: quote.source, en: quote.sourceEn, ja: quote.sourceJa })
                 )}{" "}
                 · <time dateTime={quote.date.replaceAll(".", "-")}>{quote.date}</time>
               </figcaption>
@@ -153,10 +154,10 @@ export default async function PressPage({
               className="group grid gap-1 border-b border-line py-3 md:grid-cols-[140px_1fr_110px] md:items-baseline md:gap-8"
             >
               <span className="mono text-muted">
-                {t(locale, { ko: item.outlet, en: item.outletEn })}
+                {t(locale, { ko: item.outlet, en: item.outletEn, ja: item.outletJa })}
               </span>
               <span className="group-hover:text-signal">
-                {t(locale, { ko: item.title, en: item.titleEn })}
+                {t(locale, { ko: item.title, en: item.titleEn, ja: item.titleJa })}
               </span>
               <span className="mono text-muted md:text-right">
                 <time dateTime={item.date.replaceAll(".", "-")}>{item.date}</time>
@@ -182,7 +183,7 @@ export default async function PressPage({
             >
               <span>
                 <span className="block group-hover:text-signal">
-                  {t(locale, { ko: item.label, en: item.labelEn })}
+                  {t(locale, { ko: item.label, en: item.labelEn, ja: item.labelJa })}
                 </span>
                 <span className="mono mt-1 block text-muted">{item.meta}</span>
               </span>

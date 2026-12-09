@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { Locale } from "@/lib/i18n";
+import { LOCALES, type Locale } from "@/lib/i18n";
 
 type Nav = {
   album: string;
@@ -53,9 +53,9 @@ export function SiteHeader({
     };
   }, []);
 
-  const rest = pathname.replace(/^\/(ko|en)/, "") || "";
-  const other: Locale = locale === "ko" ? "en" : "ko";
-  const otherHref = `/${other}${rest}`;
+  const rest = pathname.replace(/^\/(ko|en|ja)/, "") || "";
+  const localeHref = (l: Locale) => `/${l}${rest}`;
+  const shortLabel: Record<Locale, string> = { ko: "KO", en: "EN", ja: "JA" };
 
   const items = [
     { href: `/${locale}/album`, label: nav.album },
@@ -98,24 +98,47 @@ export function SiteHeader({
                 </Link>
               );
             })}
-            <Link
-              href={otherHref}
-              className="mono flex h-7 items-center border border-line px-2 text-muted hover:border-signal hover:text-signal"
+            <span
+              className="mono flex h-7 items-center gap-1"
+              aria-label={languageLabel}
             >
-              {languageLabel}
-            </Link>
+              {LOCALES.map((l) => (
+                <Link
+                  key={l}
+                  href={localeHref(l)}
+                  aria-current={l === locale ? "true" : undefined}
+                  className={`flex h-7 items-center border px-1.5 ${
+                    l === locale
+                      ? "border-ink bg-ink text-void"
+                      : "border-line text-muted hover:border-signal hover:text-signal"
+                  }`}
+                >
+                  {shortLabel[l]}
+                </Link>
+              ))}
+            </span>
           </nav>
 
           <div className="mono hidden shrink-0 text-muted lg:block">{time}</div>
 
           <div className="flex items-center gap-2 md:hidden">
-            <Link
-              href={otherHref}
-              onClick={() => setOpen(false)}
-              className="mono flex h-9 min-w-9 items-center justify-center border border-line px-2 text-muted"
-            >
-              {other.toUpperCase()}
-            </Link>
+            <span className="mono flex h-9 items-center gap-1">
+              {LOCALES.map((l) => (
+                <Link
+                  key={l}
+                  href={localeHref(l)}
+                  onClick={() => setOpen(false)}
+                  aria-current={l === locale ? "true" : undefined}
+                  className={`flex h-9 min-w-9 items-center justify-center border px-2 ${
+                    l === locale
+                      ? "border-ink bg-ink text-void"
+                      : "border-line text-muted"
+                  }`}
+                >
+                  {shortLabel[l]}
+                </Link>
+              ))}
+            </span>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}

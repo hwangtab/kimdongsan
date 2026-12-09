@@ -21,7 +21,7 @@ export function SiteFooter({
             {dict.footer.tagline}
           </p>
           <a
-            href={locale === "ko" ? SITE.showUrl : SITE.showUrlEn}
+            href={locale === "en" ? SITE.showUrlEn : SITE.showUrl}
             className="btn btn-ticket mt-6"
             target="_blank"
             rel="noreferrer"

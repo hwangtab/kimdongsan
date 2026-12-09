@@ -67,7 +67,7 @@ export default async function GalleryPage({
                   >
                     <Image
                       src={photo.src}
-                      alt={t(locale, { ko: photo.alt, en: photo.altEn })}
+                      alt={t(locale, { ko: photo.alt, en: photo.altEn, ja: photo.altJa })}
                       width={photo.width}
                       height={photo.height}
                       sizes="(min-width: 768px) 46vw, 92vw"
@@ -82,7 +82,7 @@ export default async function GalleryPage({
                 >
                   <Image
                     src={photo.src}
-                    alt={t(locale, { ko: photo.alt, en: photo.altEn })}
+                    alt={t(locale, { ko: photo.alt, en: photo.altEn, ja: photo.altJa })}
                     width={photo.width}
                     height={photo.height}
                     sizes="(min-width: 768px) 46vw, 92vw"
@@ -93,7 +93,7 @@ export default async function GalleryPage({
             </Win>
             <figcaption className="mt-2">
               <p className="longform">
-                {t(locale, { ko: photo.caption, en: photo.captionEn })}
+                {t(locale, { ko: photo.caption, en: photo.captionEn, ja: photo.captionJa })}
               </p>
               <p className="mono mt-1 text-muted">
                 {photo.href ? (
@@ -103,10 +103,10 @@ export default async function GalleryPage({
                     rel="noreferrer"
                     className="link-underline"
                   >
-                    {t(locale, { ko: photo.credit, en: photo.creditEn })}
+                    {t(locale, { ko: photo.credit, en: photo.creditEn, ja: photo.creditJa })}
                   </a>
                 ) : (
-                  t(locale, { ko: photo.credit, en: photo.creditEn })
+                  t(locale, { ko: photo.credit, en: photo.creditEn, ja: photo.creditJa })
                 )}
               </p>
             </figcaption>
@@ -134,7 +134,7 @@ export default async function GalleryPage({
                 >
                   <Image
                     src={photo.src}
-                    alt={t(locale, { ko: photo.alt, en: photo.altEn })}
+                    alt={t(locale, { ko: photo.alt, en: photo.altEn, ja: photo.altJa })}
                     width={photo.width}
                     height={photo.height}
                     sizes="(min-width: 768px) 46vw, 92vw"
@@ -144,10 +144,10 @@ export default async function GalleryPage({
               </Win>
               <figcaption className="mt-2">
                 <p className="longform">
-                  {t(locale, { ko: photo.caption, en: photo.captionEn })}
+                  {t(locale, { ko: photo.caption, en: photo.captionEn, ja: photo.captionJa })}
                 </p>
                 <p className="mono mt-1 text-muted">
-                  {t(locale, { ko: photo.credit, en: photo.creditEn })}
+                  {t(locale, { ko: photo.credit, en: photo.creditEn, ja: photo.creditJa })}
                 </p>
               </figcaption>
             </figure>

@@ -73,13 +73,29 @@
   html {
     scroll-behavior: smooth;
     background: var(--void);
+    /* The DOS subsets carry no kana at all. For Japanese, DotGothic16 goes
+       first so kana get a pixel face; Hangul still falls through to the DOS
+       fonts, which is what the Korean lyrics inside the ja pages need. */
+    --font-ui: var(--font-dos), var(--font-dos-symbols), ui-monospace,
+      monospace;
+    --font-read: var(--font-dos-serif), var(--font-dos-symbols), ui-monospace,
+      monospace;
+  }
+
+  /* Japanese first: the DOS faces carry Korean-style hanja, and 直/骨/強 and
+     friends are drawn differently in Japanese. Hangul in the quoted lyrics
+     still falls through to the DOS fonts, which is what /ja needs. */
+  html[lang="ja"] {
+    --font-ui: var(--font-dos-ja), var(--font-dos), var(--font-dos-symbols),
+      ui-monospace, monospace;
+    --font-read: var(--font-dos-ja), var(--font-dos-serif),
+      var(--font-dos-symbols), ui-monospace, monospace;
   }
 
   body {
     background: var(--void);
     color: var(--ink);
-    font-family: var(--font-dos), var(--font-dos-symbols),
-      var(--font-dos-serif), ui-monospace, monospace;
+    font-family: var(--font-ui);
     font-size: 16px;
     line-height: 28px;
     font-weight: 400;
@@ -134,8 +150,7 @@
   /* --- type --- */
 
   .mono {
-    font-family: var(--font-dos), var(--font-dos-symbols), ui-monospace,
-      monospace;
+    font-family: var(--font-ui);
     font-size: 16px;
     line-height: 28px;
     text-transform: uppercase;
@@ -144,15 +159,19 @@
   /* Latin text that must keep its own case (emails, handles) — .mono
      uppercases everything. */
   .plain {
-    font-family: var(--font-dos), var(--font-dos-symbols), ui-monospace,
-      monospace;
+    font-family: var(--font-ui);
     font-size: 16px;
     line-height: 28px;
   }
 
-  .longform {
-    font-family: var(--font-dos-serif), var(--font-dos-symbols), ui-monospace,
+  /* Korean text inside a Japanese line: its own baseline, its own face. */
+  .ko {
+    font-family: var(--font-dos), var(--font-dos-symbols), ui-monospace,
       monospace;
+  }
+
+  .longform {
+    font-family: var(--font-read);
     font-size: 16px;
     line-height: 30px;
   }

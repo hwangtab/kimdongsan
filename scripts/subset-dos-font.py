@@ -6,6 +6,7 @@ Three files go to public/fonts/:
     DosGothic-subset.woff2     interface + headings (16px grid)
     DosMyeongjo-subset.woff2   long-form reading (same 1024 upem, same grid)
     DosSymbols-subset.woff2    MiraeroNormal punctuation/marks only
+    DotGothic16-subset.woff2   Japanese (kana + kanji), only for /ja
 
 DosGothic has no punctuation at all (no · — 《》 →), so the symbol face is
 listed after it in the stack and picks up exactly those characters. Latin
@@ -31,6 +32,7 @@ SOURCES = {
     "gothic": (SRC / "DOSGothic.ttf", OUT / "DosGothic-subset.woff2"),
     "myeongjo": (SRC / "DOSMyungjo.ttf", OUT / "DosMyeongjo-subset.woff2"),
     "symbols": (SRC / "MiraeroNormal.ttf", OUT / "DosSymbols-subset.woff2"),
+    "ja": (SRC / "DotGothic16-Regular.ttf", OUT / "DotGothic16-subset.woff2"),
 }
 
 # Marks the UI uses for chrome: box drawing, blocks, arrows, notes.
@@ -133,6 +135,9 @@ plans = {
     "gothic": "".join(sorted(site_chars)),
     "myeongjo": "".join(sorted(site_chars)),
     "symbols": "".join(sorted(set(symbols))),
+    # Kana and the Japanese kanji the /ja copy uses. pyftsubset drops anything
+    # the face lacks, so passing the whole site text is safe.
+    "ja": "".join(sorted(site_chars)),
 }
 
 for name, (source, target) in SOURCES.items():

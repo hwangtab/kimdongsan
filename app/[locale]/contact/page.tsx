@@ -116,6 +116,7 @@ export default async function ContactPage({
             {t(locale, {
               ko: SITE.longPlayer.name,
               en: SITE.longPlayer.nameEn,
+              ja: SITE.longPlayer.nameJa,
             })}
           </h2>
           <p className="mono mt-2 text-muted">{dict.contact.shopNote}</p>
@@ -126,6 +127,7 @@ export default async function ContactPage({
                 {t(locale, {
                   ko: SITE.longPlayer.address,
                   en: SITE.longPlayer.addressEn,
+                  ja: SITE.longPlayer.addressJa,
                 })}
               </dd>
             </div>
@@ -135,6 +137,7 @@ export default async function ContactPage({
                 {t(locale, {
                   ko: SITE.longPlayer.hours,
                   en: SITE.longPlayer.hoursEn,
+                  ja: SITE.longPlayer.hoursJa,
                 })}
               </dd>
             </div>
@@ -190,7 +193,7 @@ export default async function ContactPage({
           <p className="text-mid mt-1 leading-none">{dict.live.showLine}</p>
         </div>
         <a
-          href={locale === "ko" ? SITE.showUrl : SITE.showUrlEn}
+          href={locale === "en" ? SITE.showUrlEn : SITE.showUrl}
           target="_blank"
           rel="noreferrer"
           className="btn btn-ticket"

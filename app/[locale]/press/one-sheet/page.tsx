@@ -27,7 +27,8 @@ export default async function OneSheetPage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const dict = getDictionary(locale);
-  const bio = locale === "ko" ? BIOS.ko : BIOS.en;
+  const bio =
+    locale === "ko" ? BIOS.ko : locale === "ja" ? BIOS.ja : BIOS.en;
 
   return (
     <div className={`${oneSheetFont.variable} mx-auto max-w-4xl px-5 py-10 md:px-8 md:py-14`}>
@@ -41,10 +42,10 @@ export default async function OneSheetPage({
           <div>
             <p className="mono text-muted">EPK · 2026 · AFTERNOON</p>
             <h1 className="mt-2 text-[22pt] leading-[1.2]">
-              {locale === "ko" ? "김동산과 블루이웃" : "Kim Dongsan & Blueeewoot"}
+              {locale === "ko" ? "김동산과 블루이웃" : locale === "ja" ? "キム・ドンサンとブルーイーウット" : "Kim Dongsan & Blueeewoot"}
             </h1>
             <p className="mono mt-1">
-              {locale === "ko" ? "Kim Dongsan & Blueeewoot" : "김동산과 블루이웃"}
+              {locale === "ko" ? "Kim Dongsan & Blueeewoot" : locale === "ja" ? "Kim Dongsan & Blueeewoot" : "김동산과 블루이웃"}
             </p>
           </div>
           <div className="one-sheet-cover w-24 shrink-0 md:w-28">
@@ -94,7 +95,7 @@ export default async function OneSheetPage({
                 >
                   <span>
                     {String(track.no).padStart(2, "0")}{" "}
-                    {locale === "ko" ? track.title : track.titleEn}
+                    {locale === "ko" ? track.title : locale === "ja" ? <>{track.titleJa}<span className="ko block text-[9px] text-muted">{track.title}</span></> : track.titleEn}
                   </span>
                   <span className="mono text-muted">{track.duration}</span>
                 </li>
@@ -111,6 +112,7 @@ export default async function OneSheetPage({
                 {t(locale, {
                   ko: SITE.longPlayer.address,
                   en: SITE.longPlayer.addressEn,
+                  ja: SITE.longPlayer.addressJa,
                 })}
               </p>
               <p>{SITE.url}</p>
@@ -124,7 +126,7 @@ export default async function OneSheetPage({
                 <div key={group.group}>
                   <p className="mono mb-0.5 text-muted">{group.group}</p>
                   <ul className="text-[9px] leading-[1.4]">
-                    {(locale === "ko" ? group.ko : group.en).map((line) => (
+                    {(locale === "ko" ? group.ko : locale === "ja" ? group.ja : group.en).map((line) => (
                       <li key={line}>{line}</li>
                     ))}
                   </ul>

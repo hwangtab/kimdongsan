@@ -4,7 +4,14 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { getDictionary, isLocale, LOCALES, type Locale } from "@/lib/i18n";
+import {
+  getDictionary,
+  isLocale,
+  LOCALES,
+  HTML_LANG,
+  OG_LOCALE,
+  type Locale,
+} from "@/lib/i18n";
 import { SITE } from "@/data/site";
 
 // DOS font family (MIT, leedheo). Subsets are committed; they only carry the
@@ -38,6 +45,17 @@ const dosSymbols = localFont({
   adjustFontFallback: false,
 });
 
+// Japanese needs a face with kana; the DOS subsets have none. DotGothic16 keeps
+// the same 16px pixel grid, so only the glyph shapes differ, not the rhythm.
+const dotJa = localFont({
+  src: "../../public/fonts/DotGothic16-subset.woff2",
+  variable: "--font-dos-ja",
+  display: "swap",
+  weight: "400",
+  preload: false,
+  adjustFontFallback: false,
+});
+
 export const generateStaticParams = () =>
   LOCALES.map((locale) => ({ locale }));
 
@@ -68,19 +86,27 @@ export async function generateMetadata({
     },
     title: {
       default: dict.meta.homeTitle,
-      template: locale === "ko" ? `%s — 김동산과 블루이웃` : `%s — Kim Dongsan & Blueeewoot`,
+      template:
+        locale === "ko"
+          ? `%s — 김동산과 블루이웃`
+          : locale === "ja"
+            ? `%s — キム・ドンサンとブルーイーウット`
+            : `%s — Kim Dongsan & Blueeewoot`,
     },
     description: dict.meta.description,
     alternates: {
       canonical: `/${locale}`,
-      languages: { ko: "/ko", en: "/en", "x-default": "/ko" },
+      languages: {
+        ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])),
+        "x-default": "/ko",
+      },
     },
     openGraph: {
       type: "website",
-      locale: locale === "ko" ? "ko_KR" : "en_US",
+      locale: OG_LOCALE[locale],
       title: dict.meta.homeTitle,
       description: dict.meta.description,
-      siteName: "김동산과 블루이웃",
+      siteName: locale === "ja" ? SITE.nameJa : SITE.name,
       images: [{ url: "/images/og.jpg", width: 1200, height: 630 }],
     },
     twitter: {
@@ -106,23 +132,31 @@ export default async function LocaleLayout({
 
   return (
     <html
-      lang={locale}
+      lang={HTML_LANG[locale]}
       data-scroll-behavior="smooth"
-      className={`${dos.variable} ${dosSerif.variable} ${dosSymbols.variable}`}
+      className={`${dos.variable} ${dosSerif.variable} ${dosSymbols.variable} ${dotJa.variable}`}
     >
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"
           className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:border focus:border-ink focus:bg-ink focus:px-4 focus:py-2 focus:text-void"
         >
-          {locale === "ko" ? "본문으로 건너뛰기" : "Skip to content"}
+          {locale === "ko"
+            ? "본문으로 건너뛰기"
+            : locale === "ja"
+              ? "本文へスキップ"
+              : "Skip to content"}
         </a>
         <SiteHeader
           locale={locale}
           nav={dict.nav}
           languageLabel={dict.common.language}
           wordmark={
-            locale === "ko" ? "김동산과 블루이웃" : "Kim Dongsan & Blueeewoot"
+            locale === "ko"
+              ? SITE.name
+              : locale === "ja"
+                ? SITE.nameJa
+                : SITE.nameEn
           }
         />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">

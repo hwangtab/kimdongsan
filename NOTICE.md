@@ -35,3 +35,11 @@ SOFTWARE.
 
 인쇄용 원시트에만 쓰는 Pretendard는 SIL Open Font License 1.1을 따릅니다.
 <https://github.com/orioncactus/pretendard>
+
+---
+
+`/ja` 페이지만 쓰는 DotGothic16(ドットゴシック16)은 Fontworks Inc.가 만들고
+SIL Open Font License 1.1로 배포됩니다. 가나·일본어 한자만 이 글꼴이 그리고,
+한글과 라틴 문자는 위 DOS 계열이 맡습니다.
+
+<https://github.com/google/fonts/tree/main/ofl/dotgothic16>

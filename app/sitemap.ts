@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { ALBUM } from "@/data/album";
 import { ARCHIVE } from "@/data/archive";
 import { SITE } from "@/data/site";
+import { LOCALES } from "@/lib/i18n";
 
 const base = SITE.url;
 
@@ -33,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // No <video:video> here: Naver's sitemap parser rejects the extension
     // ("형식이 올바르지 않습니다"). The four YouTube performances are declared
     // as VideoObject JSON-LD on /live instead, which Google reads anyway.
-    return ["ko", "en"].map((locale) => ({
+    return LOCALES.map((locale) => ({
       url: `${base}/${locale}${path}`,
       lastModified,
       changeFrequency: "monthly" as const,
@@ -41,8 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images,
       alternates: {
         languages: {
-          ko: `${base}/ko${path}`,
-          en: `${base}/en${path}`,
+          ...Object.fromEntries(
+            LOCALES.map((locale) => [locale, `${base}/${locale}${path}`]),
+          ),
           "x-default": `${base}/ko${path}`,
         },
       },

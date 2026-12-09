@@ -1,6 +1,7 @@
 import { AudioPlayer } from "@/components/audio-player";
 import type { Track } from "@/data/album";
 import type { Locale } from "@/lib/i18n";
+import { LocalTitle } from "@/components/local-title";
 
 type Labels = {
   titleTrack: string;
@@ -40,12 +41,24 @@ export function TrackList({
       </div>
       <div>
         {tracks.map((track) => {
-          const title = locale === "ko" ? track.title : track.titleEn;
+          const title = track.title;
           const titleAlt = locale === "ko" ? track.titleEn : track.title;
-          const note = locale === "ko" ? track.note : track.noteEn;
+          const note =
+            locale === "ko"
+              ? track.note
+              : locale === "ja"
+                ? track.noteJa
+                : track.noteEn;
           const excerpt =
-            locale === "ko" ? track.lyricExcerpt : track.lyricExcerptEn;
-          const credits = locale === "ko" ? track.creditsKo : track.creditsEn;
+            locale === "ko" || locale === "ja"
+              ? track.lyricExcerpt
+              : track.lyricExcerptEn;
+          const credits =
+            locale === "ko"
+              ? track.creditsKo
+              : locale === "ja"
+                ? track.creditsJa
+                : track.creditsEn;
           const hasLyrics = track.lyrics.length > 0;
           const hasExcerpt = excerpt.length > 0;
 
@@ -75,7 +88,12 @@ export function TrackList({
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="text-[16px] leading-tight md:text-mid">
-                      {title}
+                      <LocalTitle
+                        locale={locale}
+                        ko={track.title}
+                        en={track.titleEn}
+                        ja={track.titleJa}
+                      />
                     </span>
                     {track.titleTrack && (
                       <span className="mono border border-ticket px-1 text-ticket">
@@ -135,7 +153,7 @@ export function TrackList({
                       </summary>
                       <div className="mt-4 max-h-96 overflow-y-auto border border-line bg-screen p-4 text-screen-ink">
                         <p className="mono mb-2">
-                          {locale === "ko" ? "한국어 원문" : "Korean original"}
+                          {locale === "ko" ? "한국어 원문" : locale === "ja" ? "韓国語原文" : "Korean original"}
                         </p>
                         <div className="longform whitespace-pre-line">
                           {track.lyrics.join("\n")}

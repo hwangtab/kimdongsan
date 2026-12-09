@@ -38,19 +38,30 @@ export function musicGroupNode(locale: Locale) {
   return {
     "@type": "MusicGroup",
     "@id": id.group,
-    name: locale === "ko" ? "김동산과 블루이웃" : "Kim Dongsan & Blueeewoot",
-    alternateName:
-      locale === "ko" ? "Kim Dongsan & Blueeewoot" : "김동산과 블루이웃",
+    name:
+      locale === "ko"
+        ? "김동산과 블루이웃"
+        : locale === "ja"
+          ? "キム・ドンサンとブルーイーウット"
+          : "Kim Dongsan & Blueeewoot",
+    alternateName: locale === "ko" ? "Kim Dongsan & Blueeewoot" : "김동산과 블루이웃",
     url: SITE.url,
     description:
       locale === "ko"
         ? "출장작곡가 김동산과 재즈 피아니스트 류준철, 베이시스트 이인우, 드러머 김예준으로 이루어진 록 밴드. 포크에서 출발해 블루스·재즈를 거쳐 록으로 확장했다."
-        : "A rock band led by song-commissioning songwriter Kim Dongsan, with jazz pianist Ryu Jun-cheol, bassist Lee In-woo and drummer Kim Ye-jun — folk at the root.",
+        : locale === "ja"
+          ? "出張作曲家キム・ドンサンと、ジャズ・ピアニストのリュ・ジュンチョル、ベーシストのイ・イヌ、ドラマーのキム・イェジュンによるロックバンド。フォークから出発し、ブルース・ジャズを経てロックへ広がった。"
+          : "A rock band led by song-commissioning songwriter Kim Dongsan, with jazz pianist Ryu Jun-cheol, bassist Lee In-woo and drummer Kim Ye-jun — folk at the root.",
     genre: ["Rock", "Folk", "Blues", "Jazz"],
     foundingDate: String(FACTS.band.formed),
     foundingLocation: {
       "@type": "Place",
-      name: locale === "ko" ? "대한민국 수원" : "Suwon, South Korea",
+      name:
+        locale === "ko"
+          ? "대한민국 수원"
+          : locale === "ja"
+            ? "大韓民国 水原"
+            : "Suwon, South Korea",
     },
     image: abs(ALBUM.cover),
     logo: abs("/icon.svg"),
@@ -58,7 +69,12 @@ export function musicGroupNode(locale: Locale) {
     member: FACTS.band.membersKo.map((koName, i) => ({
       "@type": "Person",
       "@id": i === 0 ? id.person : undefined,
-      name: locale === "ko" ? koName : FACTS.band.membersEn[i],
+      name:
+        locale === "ko"
+          ? koName
+          : locale === "ja"
+            ? FACTS.band.membersJa[i]
+            : FACTS.band.membersEn[i],
       alternateName: locale === "ko" ? FACTS.band.membersEn[i] : koName,
     })),
     album: { "@id": id.album },
@@ -69,7 +85,8 @@ export function personNode(locale: Locale) {
   return {
     "@type": "Person",
     "@id": id.person,
-    name: locale === "ko" ? "김동산" : "Kim Dongsan",
+    name:
+      locale === "ko" ? "김동산" : locale === "ja" ? "キム・ドンサン" : "Kim Dongsan",
     alternateName:
       locale === "ko"
         ? ["출장작곡가 김동산", "Kim Dongsan"]
@@ -77,11 +94,15 @@ export function personNode(locale: Locale) {
     jobTitle:
       locale === "ko"
         ? "싱어송라이터, 출장작곡가"
-        : "Singer-songwriter, song-commissioning songwriter",
+        : locale === "ja"
+          ? "シンガーソングライター、出張作曲家"
+          : "Singer-songwriter, song-commissioning songwriter",
     description:
       locale === "ko"
         ? "2010년 수원의 공원에서 ‘단돈 1,000원’ 출장작곡을 시작했다. 사람을 만나 이야기를 듣고 그 자리에서 노래를 만든다."
-        : "He began commissioning songs for 1,000 won in a Suwon park in 2010: meeting a person, listening to their story, and writing the song on the spot.",
+        : locale === "ja"
+          ? "2010年、水原の公園で「たった1,000ウォン」の出張作曲を始めた。人に会って話を聞き、その場で歌をつくる。"
+          : "He began commissioning songs for 1,000 won in a Suwon park in 2010: meeting a person, listening to their story, and writing the song on the spot.",
     url: `${SITE.url}${href(locale, "about")}`,
     image: abs("/images/band/member-1.jpg"),
     sameAs: sameAs(),
@@ -94,7 +115,8 @@ export function albumNode(locale: Locale) {
   return {
     "@type": "MusicAlbum",
     "@id": id.album,
-    name: locale === "ko" ? ALBUM.title : ALBUM.titleEn,
+    name:
+      locale === "ko" ? ALBUM.title : locale === "ja" ? ALBUM.titleJa : ALBUM.titleEn,
     alternateName: locale === "ko" ? ALBUM.titleEn : ALBUM.title,
     byArtist: { "@id": id.group },
     datePublished: ALBUM.releaseDate,
@@ -112,7 +134,8 @@ export function albumNode(locale: Locale) {
 }
 
 export function trackNode(track: (typeof TRACKS)[number], locale: Locale) {
-  const title = locale === "ko" ? track.title : track.titleEn;
+  const title =
+    locale === "ko" ? track.title : locale === "ja" ? track.titleJa : track.titleEn;
   return {
     "@type": "MusicRecording",
     "@id": `${SITE.url}${href(locale, "album")}#track-${track.no}`,
@@ -130,7 +153,9 @@ export function trackNode(track: (typeof TRACKS)[number], locale: Locale) {
       description:
         locale === "ko"
           ? "60초 미리듣기"
-          : "60-second preview",
+          : locale === "ja"
+            ? "60秒の試聴"
+            : "60-second preview",
     },
     ...(track.lyrics.length
       ? {
@@ -149,12 +174,15 @@ export function labelNode(locale: Locale) {
   return {
     "@type": "Organization",
     "@id": id.label,
-    name: locale === "ko" ? ALBUM.label : ALBUM.labelEn,
+    name:
+      locale === "ko" ? ALBUM.label : locale === "ja" ? ALBUM.labelJa : ALBUM.labelEn,
     url: SITE.studio.url,
     description:
       locale === "ko"
         ? "김동산과 블루이웃의 음반을 내는 레이블."
-        : "The label releasing Kim Dongsan & Blueeewoot.",
+        : locale === "ja"
+          ? "キム・ドンサンとブルーイーウットの音盤を出すレーベル。"
+          : "The label releasing Kim Dongsan & Blueeewoot.",
   };
 }
 
@@ -163,7 +191,8 @@ export function eventNode(locale: Locale) {
   return {
     "@type": "MusicEvent",
     "@id": `${SITE.url}${href(locale, "live")}#show-2026-12-04`,
-    name: locale === "ko" ? show.titleKo : show.titleEn,
+    name:
+      locale === "ko" ? show.titleKo : locale === "ja" ? show.titleJa : show.titleEn,
     startDate: show.start,
     endDate: show.end,
     doorTime: show.doors,
@@ -172,17 +201,29 @@ export function eventNode(locale: Locale) {
     description:
       locale === "ko"
         ? `${show.titleKo}. 200석 전석 자유석, 90분. 게스트 혼 섹션과 코러스가 함께한다.`
-        : `The album release showcase. 200 general-admission seats, 90 minutes, with a guest horn section and chorus.`,
+        : locale === "ja"
+          ? `${show.titleJa}。200席すべて自由席、90分。ゲストのホーン・セクションとコーラスが加わる。`
+          : `The album release showcase. 200 general-admission seats, 90 minutes, with a guest horn section and chorus.`,
     image: abs("/images/live/poster-1800.jpg"),
     url: `${SITE.url}${href(locale, "live")}`,
     location: {
       "@type": "Place",
-      name: locale === "ko" ? show.venueKo : show.venueEn,
+      name:
+        locale === "ko" ? show.venueKo : locale === "ja" ? show.venueJa : show.venueEn,
       address: {
         "@type": "PostalAddress",
         streetAddress:
-          locale === "ko" ? "월드컵북로2길 49" : "49, World Cup buk-ro 2-gil",
-        addressLocality: locale === "ko" ? "서울특별시 마포구" : "Mapo-gu, Seoul",
+          locale === "ko"
+            ? "월드컵북로2길 49"
+            : locale === "ja"
+              ? "ワールドカップ北路2キル 49"
+              : "49, World Cup buk-ro 2-gil",
+        addressLocality:
+          locale === "ko"
+            ? "서울특별시 마포구"
+            : locale === "ja"
+              ? "ソウル特別市 麻浦区"
+              : "Mapo-gu, Seoul",
         addressCountry: "KR",
       },
     },
@@ -195,27 +236,32 @@ export function eventNode(locale: Locale) {
     offers: [
       {
         "@type": "Offer",
-        name: locale === "ko" ? "사전예매" : "Advance",
+        name: locale === "ko" ? "사전예매" : locale === "ja" ? "前売り" : "Advance",
         price: "30000",
         priceCurrency: "KRW",
-        url: locale === "ko" ? show.ticketUrlKo : show.ticketUrlEn,
+        url: locale === "en" ? show.ticketUrlEn : show.ticketUrlKo,
         availability: "https://schema.org/InStock",
         validFrom: "2026-10-20T00:00:00+09:00",
       },
       {
         "@type": "Offer",
-        name: locale === "ko" ? "할인권" : "Discount",
+        name: locale === "ko" ? "할인권" : locale === "ja" ? "割引券" : "Discount",
         price: "20000",
         priceCurrency: "KRW",
-        url: locale === "ko" ? show.ticketUrlKo : show.ticketUrlEn,
+        url: locale === "en" ? show.ticketUrlEn : show.ticketUrlKo,
         availability: "https://schema.org/InStock",
       },
       {
         "@type": "Offer",
-        name: locale === "ko" ? "얼리버드 (매진)" : "Early bird (sold out)",
+        name:
+          locale === "ko"
+            ? "얼리버드 (매진)"
+            : locale === "ja"
+              ? "アーリーバード（完売）"
+              : "Early bird (sold out)",
         price: "20000",
         priceCurrency: "KRW",
-        url: locale === "ko" ? show.ticketUrlKo : show.ticketUrlEn,
+        url: locale === "en" ? show.ticketUrlEn : show.ticketUrlKo,
         availability: "https://schema.org/SoldOut",
       },
     ],
@@ -227,7 +273,8 @@ export function localBusinessNode(locale: Locale) {
   return {
     "@type": "LocalBusiness",
     "@id": id.shop,
-    name: locale === "ko" ? shop.nameKo : shop.nameEn,
+    name:
+      locale === "ko" ? shop.nameKo : locale === "ja" ? shop.nameJa : shop.nameEn,
     alternateName: locale === "ko" ? shop.nameEn : shop.nameKo,
     description:
       locale === "ko"
@@ -268,7 +315,8 @@ export function websiteNode(locale: Locale) {
     "@type": "WebSite",
     "@id": id.site,
     url: SITE.url,
-    name: locale === "ko" ? SITE.name : SITE.nameEn,
+    name:
+      locale === "ko" ? SITE.name : locale === "ja" ? SITE.nameJa : SITE.nameEn,
     alternateName: locale === "ko" ? SITE.nameEn : SITE.name,
     inLanguage: ["ko", "en"],
     publisher: { "@id": id.group },
@@ -316,7 +364,8 @@ export function liveGraph(locale: Locale) {
       // parser rejects the video extension, and Google reads VideoObject.
       ...VIDEOS.map((video) => ({
         "@type": "VideoObject",
-        name: locale === "ko" ? video.title : video.titleEn,
+        name:
+          locale === "ko" ? video.title : locale === "ja" ? video.titleJa : video.titleEn,
         description: locale === "ko" ? video.note : video.noteEn,
         thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
         embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
@@ -442,7 +491,8 @@ export function contactGraph(locale: Locale, dictFaq: { q: string; a: string }[]
       {
         "@type": "Organization",
         "@id": id.group,
-        name: locale === "ko" ? SITE.name : SITE.nameEn,
+        name:
+      locale === "ko" ? SITE.name : locale === "ja" ? SITE.nameJa : SITE.nameEn,
         contactPoint: [
           {
             "@type": "ContactPoint",

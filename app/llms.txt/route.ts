@@ -21,6 +21,7 @@ export function GET() {
 
 한국어 사이트: ${base}/ko
 English site: ${base}/en
+日本語サイト: ${base}/ja
 
 ## 앨범 / Album
 

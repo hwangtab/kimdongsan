@@ -2,10 +2,17 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TrackList } from "@/components/track-list";
+import { LocalTitle } from "@/components/local-title";
 import { Prompt, Win } from "@/components/win";
 import { JsonLd } from "@/components/json-ld";
 import { ALBUM, CREDITS, TRACKS, waveformFor } from "@/data/album";
-import { getDictionary, isLocale, t, type Locale } from "@/lib/i18n";
+import {
+  field,
+  getDictionary,
+  isLocale,
+  t,
+  type Locale,
+} from "@/lib/i18n";
 import { albumGraph } from "@/lib/schema";
 import { OG_IMAGES, pageMetadata } from "@/lib/seo";
 
@@ -50,7 +57,9 @@ export default async function AlbumPage({
           {" — "}
           {locale === "ko"
             ? `정규 1집 《${ALBUM.title}》 수록곡·가사·크레딧`
-            : `the debut album ${ALBUM.titleEn} — tracklist, lyrics and credits`}
+            : locale === "ja"
+              ? `1stアルバム《${ALBUM.titleJa}》 収録曲・歌詞・クレジット`
+              : `the debut album ${ALBUM.titleEn} — tracklist, lyrics and credits`}
         </span>
       </h1>
       <p className="mono mt-2 text-muted">
@@ -65,7 +74,9 @@ export default async function AlbumPage({
               alt={
                 locale === "ko"
                   ? "정규 1집 《김동산과 블루이웃》 커버"
-                  : "Cover of Kim Dongsan & Blueeewoot"
+                  : locale === "ja"
+                    ? "1stアルバム《キム・ドンサンとブルーイーウット》のカバー"
+                    : "Cover of Kim Dongsan & Blueeewoot"
               }
               width={1000}
               height={1000}
@@ -76,12 +87,18 @@ export default async function AlbumPage({
             />
           </Win>
           <p className="mono mt-2 text-muted">
-            {t(locale, { ko: "커버 사진", en: "Cover photograph" })}
+            {t(locale, { ko: "커버 사진", en: "Cover photograph", ja: "カバー写真" })}
           </p>
         </div>
 
         <div className="md:self-center">
-          <p className="text-mid leading-tight">{ALBUM.title}</p>
+          <p className="text-mid leading-tight">
+            {t(locale, {
+              ko: ALBUM.title,
+              en: ALBUM.titleEn,
+              ja: ALBUM.titleJa,
+            })}
+          </p>
           <p className="mono mt-1 text-kitsch">{ALBUM.titleEn}</p>
           <p className="longform mt-4 max-w-xl text-muted">{dict.album.lead}</p>
 
@@ -89,9 +106,9 @@ export default async function AlbumPage({
             <dt className="text-muted">{dict.common.released}</dt>
             <dd>{ALBUM.releaseLabel}</dd>
             <dt className="text-muted">{dict.common.label}</dt>
-            <dd>{t(locale, { ko: ALBUM.label, en: ALBUM.labelEn })}</dd>
+            <dd>{t(locale, { ko: ALBUM.label, en: ALBUM.labelEn, ja: ALBUM.labelJa })}</dd>
             <dt className="text-muted">{dict.common.genre}</dt>
-            <dd>{t(locale, { ko: ALBUM.genre, en: ALBUM.genreEn })}</dd>
+            <dd>{t(locale, { ko: ALBUM.genre, en: ALBUM.genreEn, ja: ALBUM.genreJa })}</dd>
             <dt className="text-muted">{dict.common.runtime}</dt>
             <dd>{ALBUM.runtime}</dd>
           </dl>
@@ -117,7 +134,7 @@ export default async function AlbumPage({
         <h2 className="sr-only">{dict.album.menuTitle}</h2>
         <div className="mt-4">
           <Win
-            label={locale === "ko" ? "차림표.TXT" : "MENU.TXT"}
+            label={locale === "ko" ? "차림표.TXT" : locale === "ja" ? "お品書き.TXT" : "MENU.TXT"}
             right="SINCE 2010"
             bodyClassName="p-0"
           >
@@ -142,7 +159,12 @@ export default async function AlbumPage({
                     {String(track.no).padStart(2, "0")}
                   </span>
                   <span className="leading-tight">
-                    {t(locale, { ko: track.title, en: track.titleEn })}
+                    <LocalTitle
+                      locale={locale}
+                      ko={track.title}
+                      en={track.titleEn}
+                      ja={track.titleJa}
+                    />
                   </span>
                   <span className="mono ml-auto text-muted md:hidden">
                     {track.duration}
@@ -152,10 +174,11 @@ export default async function AlbumPage({
                   {t(locale, {
                     ko: track.ingredient,
                     en: track.ingredientEn,
+                    ja: track.ingredientJa,
                   })}
                 </span>
                 <span className="longform text-muted">
-                  {t(locale, { ko: track.method, en: track.methodEn })}
+                  {t(locale, { ko: track.method, en: track.methodEn, ja: track.methodJa })}
                 </span>
                 <span className="mono hidden text-muted md:block md:text-right">
                   {track.duration}
@@ -200,7 +223,7 @@ export default async function AlbumPage({
             >
               <p className="mono text-ink">{group.group}</p>
               <ul className="longform mt-2 space-y-1 text-muted">
-                {(locale === "ko" ? group.ko : group.en).map((credit) => (
+                {field(locale, group.ko, group.en, group.ja).map((credit) => (
                   <li key={credit}>{credit}</li>
                 ))}
               </ul>

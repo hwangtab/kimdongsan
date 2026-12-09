@@ -7,7 +7,7 @@ import { ALBUM, TRACKS, waveformFor } from "@/data/album";
 import { BIOS, SITE } from "@/data/site";
 import { QUOTES } from "@/data/press";
 import { SHOWS } from "@/data/shows";
-import { getDictionary, isLocale, t, type Locale } from "@/lib/i18n";
+import { getDictionary, isLocale, t, tTitle, type Locale } from "@/lib/i18n";
 import { homeGraph } from "@/lib/schema";
 import { OG_IMAGES, pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
@@ -82,7 +82,7 @@ export default async function HomePage({
                 {dict.home.ctaAlbum}
               </Link>
               <a
-                href={locale === "ko" ? SITE.showUrl : SITE.showUrlEn}
+                href={locale === "en" ? SITE.showUrlEn : SITE.showUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-ticket"
@@ -194,7 +194,7 @@ export default async function HomePage({
                       {String(track.no).padStart(2, "0")}
                     </span>
                     <span className="text-mid leading-none">
-                      {t(locale, { ko: track.title, en: track.titleEn })}
+                      {tTitle(locale, track.title, track.titleEn, track.titleJa)}
                     </span>
                     <span className="mono ml-auto text-muted">
                       {track.duration}
@@ -202,7 +202,7 @@ export default async function HomePage({
                   </div>
                   <AudioPlayer
                     src={track.audio}
-                    title={t(locale, { ko: track.title, en: track.titleEn })}
+                    title={tTitle(locale, track.title, track.titleEn, track.titleJa)}
                     peaks={waveformFor(track.no)}
                     playLabel={dict.common.play}
                     pauseLabel={dict.common.pause}
@@ -226,10 +226,10 @@ export default async function HomePage({
         <figure className="border border-line bg-panel px-5 py-6 md:px-10 md:py-8">
           <Prompt path="QUOTE" label={dict.home.quoteEyebrow} />
           <blockquote className="longform mt-4 text-mid leading-[1.5]">
-            “{t(locale, { ko: quote.text, en: quote.textEn })}”
+            “{t(locale, { ko: quote.text, en: quote.textEn, ja: quote.textJa })}”
           </blockquote>
           <figcaption className="mono mt-4 text-muted">
-            — {t(locale, { ko: quote.source, en: quote.sourceEn })} ·{" "}
+            — {t(locale, { ko: quote.source, en: quote.sourceEn, ja: quote.sourceJa })} ·{" "}
             {quote.date}
           </figcaption>
         </figure>
@@ -244,7 +244,7 @@ export default async function HomePage({
         <div>
           <p className="longform text-muted">{dict.home.aboutBody}</p>
           <p className="longform mt-3 text-muted">
-            {t(locale, { ko: BIOS.ko.short, en: BIOS.en.short })}
+            {t(locale, { ko: BIOS.ko.short, en: BIOS.en.short, ja: BIOS.ja.short })}
           </p>
           <Link href={`/${locale}/about`} className="btn btn-ghost mt-6">
             {dict.home.aboutCta}{" "}<span aria-hidden="true">→</span>
@@ -264,12 +264,12 @@ export default async function HomePage({
               <p className="mono text-muted">{dict.home.showEyebrow}</p>
               <p className="text-head mt-3 leading-none text-ticket md:text-hero">12.04</p>
               <p className="text-mid mt-3 leading-tight">
-                {t(locale, { ko: show.title, en: show.titleEn })}
+                {t(locale, { ko: show.title, en: show.titleEn, ja: show.titleJa })}
               </p>
               <p className="mono mt-2 text-muted">
-                {t(locale, { ko: show.dateLabel, en: show.dateLabel })} ·{" "}
-                {t(locale, { ko: show.venue, en: show.venueEn })} ·{" "}
-                {t(locale, { ko: show.time!, en: show.timeEn! })}
+                {show.dateLabel} ·{" "}
+                {t(locale, { ko: show.venue, en: show.venueEn, ja: show.venueJa })} ·{" "}
+                {t(locale, { ko: show.time!, en: show.timeEn!, ja: show.timeJa! })}
               </p>
             </div>
             <div className="border border-line bg-panel-deep p-4">
@@ -279,35 +279,36 @@ export default async function HomePage({
                   {t(locale, {
                     ko: show.statusLabel!,
                     en: show.statusLabelEn!,
+                    ja: show.statusLabelJa!,
                   })}
                 </span>
               </div>
               <dl className="mono mt-3 space-y-1 border-t border-line pt-3">
                 <div className="flex justify-between">
                   <dt className="text-muted">
-                    {t(locale, { ko: "얼리버드", en: "Early bird" })}
+                    {t(locale, { ko: "얼리버드", en: "Early bird", ja: "アーリーバード" })}
                   </dt>
                   <dd className="text-muted line-through">
-                    {locale === "ko" ? "20,000원" : "₩20,000"}
+                    {locale === "ko" ? "20,000원" : locale === "ja" ? "20,000ウォン" : "₩20,000"}
                   </dd>
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-muted">
-                    {t(locale, { ko: "사전예매", en: "Advance" })}
+                    {t(locale, { ko: "사전예매", en: "Advance", ja: "前売り" })}
                   </dt>
                   <dd className="text-signal">
-                    {locale === "ko" ? "30,000원" : "₩30,000"}
+                    {locale === "ko" ? "30,000원" : locale === "ja" ? "30,000ウォン" : "₩30,000"}
                   </dd>
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-muted">
-                    {t(locale, { ko: "현장", en: "At the door" })}
+                    {t(locale, { ko: "현장", en: "At the door", ja: "当日" })}
                   </dt>
-                  <dd>{locale === "ko" ? "40,000원" : "₩40,000"}</dd>
+                  <dd>{locale === "ko" ? "40,000원" : locale === "ja" ? "40,000ウォン" : "₩40,000"}</dd>
                 </div>
               </dl>
               <a
-                href={locale === "ko" ? SITE.showUrl : SITE.showUrlEn}
+                href={locale === "en" ? SITE.showUrlEn : SITE.showUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-ticket mt-4 w-full"
@@ -337,10 +338,10 @@ export default async function HomePage({
               className="border-b border-line p-4 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
             >
               <blockquote className="longform">
-                “{t(locale, { ko: q.text, en: q.textEn })}”
+                “{t(locale, { ko: q.text, en: q.textEn, ja: q.textJa })}”
               </blockquote>
               <figcaption className="mono mt-3 text-muted">
-                — {t(locale, { ko: q.source, en: q.sourceEn })} · {q.date}
+                — {t(locale, { ko: q.source, en: q.sourceEn, ja: q.sourceJa })} · {q.date}
               </figcaption>
             </figure>
           ))}

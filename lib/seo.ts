@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/data/site";
-import { href, type Locale } from "@/lib/i18n";
+import { href, LOCALES, OG_LOCALE, type Locale } from "@/lib/i18n";
 
 export type SocialImage = {
   url: string;
@@ -87,20 +87,22 @@ export function pageMetadata({
 }): Metadata {
   const canonical = href(locale, path);
   const ko = href("ko", path);
-  const en = href("en", path);
 
   return {
     title: { absolute: title },
     description,
     alternates: {
       canonical,
-      languages: { ko, en, "x-default": ko },
+      languages: {
+        ...Object.fromEntries(LOCALES.map((l) => [l, href(l, path)])),
+        "x-default": ko,
+      },
     },
     openGraph: {
       type,
       url: `${SITE.url}${canonical}`,
       siteName: SITE.name,
-      locale: locale === "ko" ? "ko_KR" : "en_US",
+      locale: OG_LOCALE[locale],
       title,
       description,
       images: [image],

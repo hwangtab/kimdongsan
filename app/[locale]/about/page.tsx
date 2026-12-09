@@ -7,8 +7,15 @@ import { DISCOGRAPHY } from "@/data/discography";
 import { SONG_STORIES } from "@/data/songs";
 import { QUOTES } from "@/data/press";
 import { Prompt, Win } from "@/components/win";
+import { LocalTitle } from "@/components/local-title";
 import { JsonLd } from "@/components/json-ld";
-import { getDictionary, isLocale, t, type Locale } from "@/lib/i18n";
+import {
+  getDictionary,
+  isLocale,
+  t,
+  tTitle,
+  type Locale,
+} from "@/lib/i18n";
 import { aboutGraph } from "@/lib/schema";
 import { OG_IMAGES, pageMetadata } from "@/lib/seo";
 
@@ -39,7 +46,8 @@ export default async function AboutPage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const dict = getDictionary(locale);
-  const bio = locale === "ko" ? BIOS.ko.long : BIOS.en.long;
+  const bio =
+    locale === "ko" ? BIOS.ko.long : locale === "ja" ? BIOS.ja.long : BIOS.en.long;
   const quote = QUOTES[0];
 
   return (
@@ -132,14 +140,19 @@ export default async function AboutPage({
               <span className="mono text-muted">{song.year}</span>
               <div className="min-w-0">
                 <p className="text-mid leading-tight group-hover:text-signal">
-                  {t(locale, { ko: song.title, en: song.titleEn })}
+                  <LocalTitle
+                    locale={locale}
+                    ko={song.title}
+                    en={song.titleEn}
+                    ja={song.titleJa}
+                  />
                 </p>
                 <p className="mono mt-1 text-muted">
-                  {t(locale, { ko: song.place, en: song.placeEn })} ·{" "}
-                  {t(locale, { ko: song.release, en: song.releaseEn })}
+                  {t(locale, { ko: song.place, en: song.placeEn, ja: song.placeJa })} ·{" "}
+                  {t(locale, { ko: song.release, en: song.releaseEn, ja: song.releaseJa })}
                 </p>
                 <p className="longform mt-2 text-muted">
-                  {t(locale, { ko: song.note, en: song.noteEn })}
+                  {t(locale, { ko: song.note, en: song.noteEn, ja: song.noteJa })}
                 </p>
               </div>
             </Link>
@@ -161,7 +174,7 @@ export default async function AboutPage({
                 {item.year}
               </time>
               <p className="longform text-muted">
-                {t(locale, { ko: item.ko, en: item.en })}
+                {t(locale, { ko: item.ko, en: item.en, ja: item.ja })}
               </p>
             </div>
           ))}
@@ -181,14 +194,14 @@ export default async function AboutPage({
                 {release.year}
               </time>
               <div>
-                <p>{t(locale, { ko: release.title, en: release.titleEn })}</p>
+                <p>{tTitle(locale, release.title, release.titleEn, release.titleJa)}</p>
                 <p className="mono mt-1 text-muted">
-                  {t(locale, { ko: release.type, en: release.typeEn })} ·{" "}
-                  {t(locale, { ko: release.role, en: release.roleEn })}
+                  {t(locale, { ko: release.type, en: release.typeEn, ja: release.typeJa })} ·{" "}
+                  {t(locale, { ko: release.role, en: release.roleEn, ja: release.roleJa })}
                 </p>
                 {release.note && (
                   <p className="longform mt-1 text-muted">
-                    {t(locale, { ko: release.note, en: release.noteEn })}
+                    {t(locale, { ko: release.note, en: release.noteEn, ja: release.noteJa })}
                   </p>
                 )}
               </div>
@@ -214,7 +227,7 @@ export default async function AboutPage({
               <div className="relative aspect-square overflow-hidden border-b border-line">
                 <Image
                   src={member.photo}
-                  alt={t(locale, { ko: member.name, en: member.nameEn })}
+                  alt={t(locale, { ko: member.name, en: member.nameEn, ja: member.nameJa })}
                   width={480}
                   height={480}
                   sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
@@ -223,14 +236,14 @@ export default async function AboutPage({
               </div>
               <div className="px-3 py-3">
                 <p className="text-mid leading-none">
-                  {t(locale, { ko: member.name, en: member.nameEn })}
+                  {t(locale, { ko: member.name, en: member.nameEn, ja: member.nameJa })}
                 </p>
                 <p className="mono mt-2 text-signal">
-                  {t(locale, { ko: member.role, en: member.roleEn })}
+                  {t(locale, { ko: member.role, en: member.roleEn, ja: member.roleJa })}
                 </p>
                 {member.note && (
                   <p className="mono mt-1 text-muted">
-                    {t(locale, { ko: member.note, en: member.noteEn })}
+                    {t(locale, { ko: member.note, en: member.noteEn, ja: member.noteJa })}
                   </p>
                 )}
               </div>
@@ -247,6 +260,7 @@ export default async function AboutPage({
               alt={t(locale, {
                 ko: "LP와 중고 물건, 오래된 라디오가 가득한 롱플레이어 내부",
                 en: "The interior of Long Player, filled with LPs and old objects",
+                ja: "LPと中古品、古いラジオでいっぱいのロングプレイヤー店内",
               })}
               width={800}
               height={450}
@@ -290,6 +304,7 @@ export default async function AboutPage({
               {t(locale, {
                 ko: SITE.longPlayer.address,
                 en: SITE.longPlayer.addressEn,
+                ja: SITE.longPlayer.addressJa,
               })}
             </dd>
           </div>
@@ -299,6 +314,7 @@ export default async function AboutPage({
               {t(locale, {
                 ko: SITE.longPlayer.hours,
                 en: SITE.longPlayer.hoursEn,
+                ja: SITE.longPlayer.hoursJa,
               })}
             </dd>
           </div>
@@ -315,10 +331,10 @@ export default async function AboutPage({
 
       <figure className="mt-12 border border-line bg-panel px-5 py-6">
         <blockquote className="longform text-mid leading-[1.5]">
-          “{t(locale, { ko: quote.text, en: quote.textEn })}”
+          “{t(locale, { ko: quote.text, en: quote.textEn, ja: quote.textJa })}”
         </blockquote>
         <figcaption className="mono mt-3 text-muted">
-          — {t(locale, { ko: quote.source, en: quote.sourceEn })} ·{" "}
+          — {t(locale, { ko: quote.source, en: quote.sourceEn, ja: quote.sourceJa })} ·{" "}
           <time dateTime={quote.date.replaceAll(".", "-")}>{quote.date}</time>
         </figcaption>
       </figure>

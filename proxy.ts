@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const LOCALES = new Set(["ko", "en"]);
+const LOCALES = new Set(["ko", "en", "ja"]);
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

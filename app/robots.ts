@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/data/site";
+import { LOCALES } from "@/lib/i18n";
 
 /*
  * AI crawlers are allowed on purpose: this is a press kit, and being quoted by
@@ -27,12 +28,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/ko/press/one-sheet", "/en/press/one-sheet"],
+        disallow: LOCALES.map((l) => `/${l}/press/one-sheet`),
       },
       {
         userAgent: AI_AGENTS,
         allow: "/",
-        disallow: ["/ko/press/one-sheet", "/en/press/one-sheet"],
+        disallow: LOCALES.map((l) => `/${l}/press/one-sheet`),
       },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,

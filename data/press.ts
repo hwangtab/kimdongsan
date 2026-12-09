@@ -1,8 +1,10 @@
 export type Quote = {
   text: string;
   textEn: string;
+  textJa: string;
   source: string;
   sourceEn: string;
+  sourceJa: string;
   date: string;
   url?: string;
 };
@@ -11,6 +13,8 @@ export const QUOTES: Quote[] = [
   {
     text: "이 밴드 덕분에 음악을 손에서 놓지 않고 살아 올 수 있었습니다.",
     textEn: "Because of this band I have been able to keep music in my hands and keep living.",
+    textJa: "このバンドのおかげで、音楽を手放さずに生きてこられました。",
+    sourceJa: "リュ・ジュンチョル（ピアノ）、発売前の投稿",
     source: "류준철 (피아노), 발매 전 글",
     sourceEn: "Ryu Jun-cheol (piano), in a post before the release",
     date: "2026.11.15",
@@ -20,6 +24,8 @@ export const QUOTES: Quote[] = [
     text: "작곡 비용을 천원으로 정한 이유는 의뢰인도 저도 너무 부담을 갖지 말자는 거였죠.",
     textEn:
       "I set the price at 1,000 won so that neither the person commissioning nor I would feel burdened.",
+      textJa: "作曲の値段を千ウォンにしたのは、依頼する人も私も、あまり負担を抱かないようにという意味でした。",
+      sourceJa: "キム・ドンサン、民衆の声インタビュー",
     source: "김동산, 민중의소리 인터뷰",
     sourceEn: "Kim Dongsan, interviewed by Voice of the People",
     date: "2018.03.12",
@@ -29,6 +35,8 @@ export const QUOTES: Quote[] = [
     text: "세상사 인생사 모든 이야기가 소재가 되어 세상에 하나밖에 없는 나만의 노래가 된다.",
     textEn:
       "Every story of the world and of a life becomes material, and becomes a song that exists nowhere else.",
+      textJa: "世の中のこと、人生のこと、すべての話が素材になって、世界に一つしかない自分だけの歌になる。",
+      sourceJa: "オーマイニュース、出張作曲の説明",
     source: "오마이뉴스, 출장작곡 설명",
     sourceEn: "OhmyNews, describing the commissioned-song practice",
     date: "2017.12.14",
@@ -38,6 +46,8 @@ export const QUOTES: Quote[] = [
     text: "권선징악과 영웅 이야기보다 ‘그냥 살아가는 이야기’에 끌린다.",
     textEn:
       "I am drawn to stories of simply getting by, more than to tales of heroes and virtue rewarded.",
+      textJa: "勧善懲悪や英雄の話より、「ただ生きていく話」に惹かれる。",
+      sourceJa: "キム・ドンサン、オーマイスター",
     source: "김동산, 오마이스타",
     sourceEn: "Kim Dongsan, interviewed by OhmyStar",
     date: "2018.10.29",
@@ -46,6 +56,8 @@ export const QUOTES: Quote[] = [
   {
     text: "이 시대의 진정한 음유시인.",
     textEn: "A true troubadour of our time.",
+    textJa: "この時代の真の吟遊詩人。",
+    sourceJa: "ニュースアート",
     source: "뉴스아트",
     sourceEn: "NewsArt",
     date: "2025.10.26",
@@ -54,6 +66,8 @@ export const QUOTES: Quote[] = [
   {
     text: "이야기가 섬세하고 생생하며 역사의 기록까지 해낸다.",
     textEn: "The stories are delicate and alive, and the songs end up recording history.",
+    textJa: "物語は繊細で生々しく、歴史の記録までやってのける。",
+    sourceJa: "韓国大衆音楽賞の講評（京仁日報の引用）",
     source: "한국대중음악상 심사평 (경인일보 인용)",
     sourceEn: "Korean Music Awards jury note, quoted by Kyeongin Ilbo",
     date: "2020.07.13",
@@ -62,6 +76,8 @@ export const QUOTES: Quote[] = [
   {
     text: "노래로 만드는 ‘만인보’.",
     textEn: "A 'Ten Thousand Lives' made of songs.",
+    textJa: "歌でつくる「万人譜」。",
+    sourceJa: "ハンギョレ",
     source: "한겨레",
     sourceEn: "Hankyoreh",
     date: "2019.10.19",
@@ -70,6 +86,8 @@ export const QUOTES: Quote[] = [
   {
     text: "노래는 어떻게 세월을 기록하고 증언하는가.",
     textEn: "How does a song record and bear witness to time?",
+    textJa: "歌はどのように歳月を記録し、証言するのか。",
+    sourceJa: "オヌム",
     source: "온음",
     sourceEn: "Tonplein",
     date: "2019",
@@ -81,62 +99,77 @@ export const COVERAGE = [
   {
     outlet: "한겨레",
     outletEn: "Hankyoreh",
+    outletJa: "ハンギョレ",
     title: "단돈 1000원에 당신의 인생을 불러드립니다",
     titleEn: "I will sing your life for 1,000 won",
+    titleJa: "たった1,000ウォンであなたの人生を歌います",
     date: "2019.10.19",
     url: "http://hani.co.kr/arti/culture/music/831865.html",
   },
   {
     outlet: "경인일보",
     outletEn: "Kyeongin Ilbo",
+    outletJa: "京仁日報",
     title: "‘출장 작곡가’ 싱어송라이터 김동산",
     titleEn: "Kim Dongsan, the 'song-commissioning' singer-songwriter",
+    titleJa: "「出張作曲家」シンガーソングライター、キム・ドンサン",
     date: "2020.07.13",
     url: "https://www.kyeongin.com/article/1510273",
   },
   {
     outlet: "뉴스아트",
     outletEn: "NewsArt",
+    outletJa: "ニュースアート",
     title: "길 잃은 펑크록커와 블루스 음유시인, 서로를 노래하다",
     titleEn: "A lost punk rocker and a blues troubadour sing each other",
+    titleJa: "道に迷ったパンクロッカーとブルースの吟遊詩人、互いを歌う",
     date: "2025.10.26",
     url: "https://news-art.co.kr/news/article.html?no=32861",
   },
   {
     outlet: "온음",
     outletEn: "Tonplein",
+    outletJa: "オヌム",
     title: "출장작곡가 김동산, 『서울·수원 이야기』",
     titleEn: "Kim Dongsan, Seoul · Suwon Stories",
+    titleJa: "出張作曲家キム・ドンサン、『ソウル・水原の物語』",
     date: "2019",
     url: "https://www.tonplein.com/%EC%B6%9C%EC%9E%A5%EC%9E%91%EA%B3%A1%EA%B0%80-%EA%B9%80%EB%8F%99%EC%82%B0-%E3%80%8E%EC%84%9C%EC%9A%B8%E3%83%BB%EC%88%98%EC%9B%90-%EC%9D%B4%EC%95%BC%EA%B8%B0%E3%80%8F/",
   },
   {
     outlet: "강정피스앤뮤직캠프",
     outletEn: "Gangjeong Peace Music Camp",
+    outletJa: "カンジョン・ピース・アンド・ミュージック・キャンプ",
     title: "김동산과 블루이웃",
     titleEn: "Kim Dongsan & Blueeewoot",
+    titleJa: "キム・ドンサンとブルーイーウット",
     date: "2026",
     url: "https://peaceandmusic.net/camps/2026/musicians/3",
   },
   {
     outlet: "민중의소리",
     outletEn: "Voice of the People",
+    outletJa: "民衆の声",
     title: "‘출장작곡가’ 김동산 “당신만을 위한 노래를 만들어 드립니다”",
     titleEn: "'Song-commissioning' Kim Dongsan: 'I will make a song just for you'",
+    titleJa: "「出張作曲家」キム・ドンサン「あなたのためだけの歌をつくります」",
     date: "2018.03.12",
     url: "http://www.vop.co.kr/A00001264570.html",
   },
   {
     outlet: "오마이뉴스",
     outletEn: "OhmyNews",
+    outletJa: "オーマイニュース",
     title: "길 위에서 노래하는 출장 작곡가를 아시나요?",
     titleEn: "Do you know the song-commissioning songwriter who sings on the road?",
+    titleJa: "路上で歌う出張作曲家をご存じですか？",
     date: "2017.12.14",
     url: "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002383442",
   },
   {
     outlet: "오마이스타",
     outletEn: "OhmyStar",
+    outletJa: "オーマイスター",
     title: "콜트콜텍·아현포차도 가사로, 서민의 삶 노래하는 ‘출장작곡가’",
     titleEn:
       "Colt Colttek and Ahyeon stalls in song: the 'song-commissioning' songwriter",
@@ -146,16 +179,20 @@ export const COVERAGE = [
   {
     outlet: "포크라노스",
     outletEn: "Poclanos",
+    outletJa: "ポクラノス",
     title: "출장작곡가 김동산 — 아티스트 페이지",
     titleEn: "Kim Dongsan — artist page",
+    titleJa: "出張作曲家キム・ドンサン — アーティストページ",
     date: "2018",
     url: "https://poclanos.com/artist/%EC%B6%9C%EC%9E%A5%EC%9E%91%EA%B3%A1%EA%B0%80-%EA%B9%80%EB%8F%99%EC%82%B0/",
   },
   {
     outlet: "뉴스아트",
     outletEn: "NewsArt",
+    outletJa: "ニュースアート",
     title: "서로 다른 길을 걸어온 네 뮤지션, ‘건강’을 노래하다",
     titleEn: "Four musicians, four paths, singing 'health'",
+    titleJa: "異なる道を歩んできた4人のミュージシャン、「健康」を歌う",
     date: "2026.06.14",
     url: "https://news-art.co.kr/news/article.html?no=32937",
   },
@@ -193,12 +230,28 @@ export const PRESS_NOTE = {
       "The 2019 Best Folk Album nomination was for Seoul · Suwon Stories (2018). This album is the first full-length made with the band since then.",
     ],
   },
+  ja: {
+    label: "ひとこと紹介",
+    text: "ブルースとフォークを、韓国の口に合わせて出す店。\n\nブルース・フォーク・ロックは西洋から来た料理だ。このバンドはその料理を、韓国の材料と口で調理し直す。洋食屋がとんかつやハンバーグを韓国の食卓のものにしたように、キム・ドンサンとブルーイーウットはブルースを韓国語のリズムと物語でつくり直す。今回はバンドが明かりを点ける — 8曲すべてを4人が演奏し、3曲にアルトサックスとトランペットが加わる。",
+    facts: [
+      "1stアルバムは2026年11月17日に発売されました。",
+      "8曲すべてをキム・ドンサン・リュ・ジュンチョル・イ・イヌ・キム・イェジュンの4人が演奏します。ドラム・ベース・ハモンドオルガン・エレキギターがアルバム全体を支え、3曲にアルトサックスとトランペットが加わります。",
+      "〈お金では買えないもの〉は2018年2月、西村（チェブドン）の焼肉店「クンジュンジョクパル」で録音しました。店主のユン・ギョンジャとキム・ウシク夫妻によれば、2016年に新しい建物の持ち主が保証金3,000万ウォン・家賃297万ウォンだった条件を、保証金1億ウォン・家賃1,200万ウォンに上げるよう要求し、夫妻は店を明け渡さませんでした。2017年10月から翌年6月まで強制執行が12回あり、2017年11月9日の2回目の執行でキム・ウシクの左手の指4本が部分切断されました。ミュージシャンがギターを弾き、詩人と神学生、女性たち、他の商店主たちが毎晩店を守りました。大家は値上げ要求を否定しています。",
+      "〈振り返る歌〉は2007年にサムスンの裏金疑惑を告発したキム・ヨンチョル弁護士の物語からつくった曲です。告発のあと彼に返ってきたのは「裏切り者」という言葉と、家までついてくる人々でした。8曲目はこの歌をホーン・セクションとともに開き直し、ひとりだった歌を何人もの声に変えます。",
+      "〈ヤンピョン喪輿歌い手の歌〉は、9歳で祖父の喪輿の歌を聴いて耳に納めた人が、24歳で鈴と太鼓を求めて十二の門へ行く道を歌った口述の人生です。",
+      "〈波紋〉は2010年に水原のある公園で歌った反核の歌です。2024年シングルのコーラスはセミンが、2026年アルバム版はカンガ・ヒマラヤが担当しました。",
+      "〈時間〉はソクグァン市場の時計店の時計修理職人（1930年生まれ）の物語です。",
+      "2017年韓国大衆音楽賞の選定委員特別賞は、《ジェントリフィケーション》に参加した音楽家の共同受賞です。",
+      "2019年韓国大衆音楽賞の最優秀フォークアルバム候補は、2018年の《ソウル・水原の物語》です。今回のアルバムはその延長線上で、バンドとともにつくった初のフルアルバムです。",
+    ],
+  },
 } as const;
 
 export const PRESS_KIT = [
   {
     label: "앨범 커버",
     labelEn: "Album cover",
+    labelJa: "アルバムカバー",
     meta: "2000 × 2000 JPG",
     href: "/images/album/cover-2000.jpg",
     download: "kimdongsan-blueeewoot-cover.jpg",
@@ -206,6 +259,7 @@ export const PRESS_KIT = [
   {
     label: "쇼케이스 포스터",
     labelEn: "Showcase poster",
+    labelJa: "ショーケースポスター",
     meta: "1800px JPG",
     href: "/images/live/poster-1800.jpg",
     download: "kimdongsan-blueeewoot-poster.jpg",
@@ -213,6 +267,7 @@ export const PRESS_KIT = [
   {
     label: "라이브 사진",
     labelEn: "Live photo",
+    labelJa: "ライブ写真",
     meta: "1400 × 928 JPG",
     href: "/images/live/live-1400.jpg",
     download: "kimdongsan-blueeewoot-live.jpg",
@@ -220,6 +275,7 @@ export const PRESS_KIT = [
   {
     label: "밴드 사진",
     labelEn: "Band photo",
+    labelJa: "バンド写真",
     meta: "800 × 800 JPG · 강정피스앤뮤직캠프",
     href: "/images/band/band-800.jpg",
     download: "kimdongsan-blueeewoot-band.jpg",
