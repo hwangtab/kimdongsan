@@ -48,12 +48,12 @@ export default async function ContactPage({
       </p>
 
       <div className="mt-8 grid border border-line md:grid-cols-3">
-        <section className="border-b border-line p-4 md:border-b-0 md:border-r">
+        <section className="min-w-0 border-b border-line p-4 md:border-b-0 md:border-r">
           <p className="mono text-ink">{dict.contact.booking}</p>
           <h2 className="text-mid mt-2 leading-tight">
             {dict.contact.bookingNote}
           </h2>
-          <ul className="plain mt-4 space-y-1">
+          <ul className="plain mt-4 space-y-1 [overflow-wrap:anywhere]">
             <li>
               <a className="link-underline" href={`mailto:${SITE.email}`}>
                 {SITE.email}
@@ -67,13 +67,13 @@ export default async function ContactPage({
           </ul>
         </section>
 
-        <section className="border-b border-line p-4 md:border-b-0 md:border-r">
+        <section className="min-w-0 border-b border-line p-4 md:border-b-0 md:border-r">
           <p className="mono text-ink">{dict.contact.artist}</p>
           <h2 className="text-mid mt-2 leading-tight">
             {SITE.instagramHandle}
           </h2>
           <p className="mono mt-2 text-muted">{dict.contact.artistNote}</p>
-          <ul className="plain mt-4 space-y-1">
+          <ul className="plain mt-4 space-y-1 [overflow-wrap:anywhere]">
             <li>
               <a
                 className="link-underline"
@@ -110,7 +110,7 @@ export default async function ContactPage({
           </ul>
         </section>
 
-        <section className="p-4">
+        <section className="min-w-0 p-4">
           <p className="mono text-ink">{dict.contact.shop}</p>
           <h2 className="text-mid mt-2 leading-tight">
             {t(locale, {

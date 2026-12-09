@@ -69,18 +69,23 @@ export function SiteHeader({
   return (
     <>
       <header className="no-print sticky top-0 z-50 border-b border-line bg-void/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-11 max-w-6xl items-center justify-between gap-6 px-5 md:px-8">
-          <div className="flex min-w-0 items-center gap-4">
-            <Link href={`/${locale}`} className="flex items-center gap-2">
+        <div className="mx-auto flex h-11 max-w-6xl items-center justify-between gap-3 px-5 md:gap-6 md:px-8">
+          <div className="flex min-w-0 flex-1 items-center gap-4">
+            <Link
+              href={`/${locale}`}
+              className="flex min-w-0 items-center gap-2"
+            >
               <span aria-hidden className="text-signal">
                 ▲
               </span>
-              <span className="mono truncate">{wordmark}</span>
+              {/* Phones carry the language switcher and the menu button in the
+                  same 44px bar; the wordmark only fits from md up. */}
+              <span className="mono hidden truncate md:inline">{wordmark}</span>
             </Link>
             <span className="mono hidden text-muted md:inline">EPK</span>
           </div>
 
-          <nav className="hidden items-baseline gap-5 md:flex">
+          <nav className="hidden shrink-0 items-baseline gap-5 md:flex">
             {items.map((item) => {
               const active = pathname.startsWith(item.href);
               return (

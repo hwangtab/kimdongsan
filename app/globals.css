@@ -106,6 +106,19 @@
     overflow-wrap: break-word;
   }
 
+  /* `keep-all` is Korean line-breaking: it forbids a break inside a word. In
+     Japanese there are no spaces between words, so the same rule also forbids
+     breaks between kana and a long sentence simply runs off the screen. */
+  html[lang="ja"] body,
+  html[lang="ja"] .longform,
+  html[lang="ja"] .mono,
+  html[lang="ja"] h1,
+  html[lang="ja"] h2,
+  html[lang="ja"] h3 {
+    word-break: normal;
+    line-break: strict;
+  }
+
   ::selection {
     background: var(--signal);
     color: var(--void);

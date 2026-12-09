@@ -58,7 +58,14 @@ export default async function HomePage({
           <div>
             <p className="mono text-muted">{dict.home.eyebrow} · AFTERNOON</p>
 
-            <h1 className="mt-4 text-head md:text-hero">
+            {/* The Japanese title is 9 characters per line; at 48px that is
+                432px wide and overflows a 390px phone. Step down to 32px
+                until the md breakpoint gives the line room again. */}
+            <h1
+              className={`mt-4 ${
+                locale === "ja" ? "text-mid" : "text-head"
+              } md:text-hero`}
+            >
               {dict.home.title.split("\n").map((line, i, all) => (
                 <span key={line} className="block">
                   {line}
