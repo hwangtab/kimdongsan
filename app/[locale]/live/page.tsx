@@ -59,7 +59,7 @@ export default async function LivePage({
         <span className="sr-only">{dict.live.h1Note}</span>
       </h1>
       <p className="mono mt-2 text-muted">
-        {featured.dateLabel} · {t(locale, { ko: featured.venue, en: featured.venueEn, ja: featured.venueJa })}
+        {locale === "ja" ? featured.dateLabelJa : featured.dateLabel} · {t(locale, { ko: featured.venue, en: featured.venueEn, ja: featured.venueJa })}
       </p>
 
       <section className="mt-6 grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
@@ -104,7 +104,9 @@ export default async function LivePage({
             <div className="grid grid-cols-[88px_1fr] gap-4">
               <dt className="text-muted">{dict.live.date}</dt>
               <dd>
-                <time dateTime={featured.date}>{featured.dateLabel}</time>
+                <time dateTime={featured.date}>
+                  {locale === "ja" ? featured.dateLabelJa : featured.dateLabel}
+                </time>
               </dd>
             </div>
             <div className="grid grid-cols-[88px_1fr] gap-4">
@@ -229,7 +231,7 @@ export default async function LivePage({
               className="grid gap-1 border-b border-line py-3 md:grid-cols-[140px_1fr_100px] md:items-baseline md:gap-8"
             >
               <time dateTime={show.date} className="mono text-signal">
-                {show.dateLabel}
+                {locale === "ja" ? show.dateLabelJa : show.dateLabel}
               </time>
               <div>
                 <p>{t(locale, { ko: show.title, en: show.titleEn, ja: show.titleJa })}</p>

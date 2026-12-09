@@ -72,11 +72,11 @@ export default async function OneSheetPage({
           </p>
           <p>
             <span className="mono text-muted">{dict.common.label}</span>{" "}
-            {ALBUM.label}
+            {t(locale, { ko: ALBUM.label, en: ALBUM.labelEn, ja: ALBUM.labelJa })}
           </p>
           <p>
             <span className="mono text-muted">{dict.common.genre}</span>{" "}
-            {ALBUM.genre}
+            {t(locale, { ko: ALBUM.genre, en: ALBUM.genreEn, ja: ALBUM.genreJa })}
           </p>
           <p>
             <span className="mono text-muted">{dict.common.runtime}</span>{" "}

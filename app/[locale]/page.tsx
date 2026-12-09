@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AudioPlayer } from "@/components/audio-player";
 import { JsonLd } from "@/components/json-ld";
+import { LocalTitle } from "@/components/local-title";
 import { Prompt, Win } from "@/components/win";
 import { ALBUM, TRACKS, waveformFor } from "@/data/album";
 import { BIOS, SITE } from "@/data/site";
@@ -201,7 +202,13 @@ export default async function HomePage({
                       {String(track.no).padStart(2, "0")}
                     </span>
                     <span className="text-mid leading-none">
-                      {tTitle(locale, track.title, track.titleEn, track.titleJa)}
+                      <LocalTitle
+                        locale={locale}
+                        ko={track.title}
+                        en={track.titleEn}
+                        ja={track.titleJa}
+                        originalClassName="mt-1 block text-[16px] leading-none text-muted"
+                      />
                     </span>
                     <span className="mono ml-auto text-muted">
                       {track.duration}
@@ -209,7 +216,12 @@ export default async function HomePage({
                   </div>
                   <AudioPlayer
                     src={track.audio}
-                    title={tTitle(locale, track.title, track.titleEn, track.titleJa)}
+                    title={tTitle(
+                      locale,
+                      track.title,
+                      track.titleEn,
+                      track.titleJa,
+                    )}
                     peaks={waveformFor(track.no)}
                     playLabel={dict.common.play}
                     pauseLabel={dict.common.pause}
@@ -274,7 +286,7 @@ export default async function HomePage({
                 {t(locale, { ko: show.title, en: show.titleEn, ja: show.titleJa })}
               </p>
               <p className="mono mt-2 text-muted">
-                {show.dateLabel} ·{" "}
+                {locale === "ja" ? show.dateLabelJa : show.dateLabel} ·{" "}
                 {t(locale, { ko: show.venue, en: show.venueEn, ja: show.venueJa })} ·{" "}
                 {t(locale, { ko: show.time!, en: show.timeEn!, ja: show.timeJa! })}
               </p>

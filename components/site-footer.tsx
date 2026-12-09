@@ -15,8 +15,12 @@ export function SiteFooter({
     <footer className="site-footer no-print mt-16 border-t border-line">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 md:grid-cols-[1.5fr_1fr_1fr] md:px-8">
         <div>
-          <p className="text-mid leading-none">김동산과 블루이웃</p>
-          <p className="mono mt-2 text-muted">Kim Dongsan &amp; Blueeewoot</p>
+          <p className="text-mid leading-none">
+            {locale === "ko" ? SITE.name : locale === "ja" ? SITE.nameJa : SITE.nameEn}
+          </p>
+          <p className="mono mt-2 text-muted">
+            {locale === "en" ? SITE.name : "Kim Dongsan & Blueeewoot"}
+          </p>
           <p className="longform mt-5 max-w-sm text-muted">
             {dict.footer.tagline}
           </p>
@@ -80,7 +84,7 @@ export function SiteFooter({
                 target="_blank"
                 rel="noreferrer"
               >
-                LONG PLAYER · 수원
+                {locale === "ja" ? "LONG PLAYER · 水原" : "LONG PLAYER · 수원"}
               </a>
             </li>
           </ul>

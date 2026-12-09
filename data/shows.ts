@@ -2,6 +2,7 @@ export type Show = {
   id: string;
   date: string;
   dateLabel: string;
+  dateLabelJa: string;
   year: string;
   title: string;
   titleEn: string;
@@ -31,6 +32,7 @@ export const SHOWS: Show[] = [
     id: "release-showcase-2026",
     date: "2026-12-04",
     dateLabel: "2026.12.04 (금)",
+    dateLabelJa: "2026.12.04（金）",
     year: "2026",
     title: "정규 1집 발매 쇼케이스",
     titleEn: "Album release showcase",
@@ -60,6 +62,7 @@ export const SHOWS: Show[] = [
     id: "gangjeong-2026",
     date: "2026-06-05",
     dateLabel: "2026.06.05–07",
+    dateLabelJa: "2026.06.05–07",
     year: "2026",
     title: "제3회 강정피스앤뮤직캠프",
     titleEn: "3rd Gangjeong Peace Music Camp",
@@ -81,6 +84,7 @@ export const SHOWS: Show[] = [
     id: "rhythm-rabbit-2026",
     date: "2026-02-07",
     dateLabel: "2026.02.07",
+    dateLabelJa: "2026.02.07",
     year: "2026",
     title: "리듬래빗: Old Roots, New Voices",
     titleEn: "Rhythm Rabbit: Old Roots, New Voices",
@@ -102,6 +106,7 @@ export const SHOWS: Show[] = [
     id: "dot-2025",
     date: "2025-11-09",
     dateLabel: "2025.11.09",
+    dateLabelJa: "2025.11.09",
     year: "2025",
     title: "펑크포크 & 블루스: 유동혁 X 김동산과 블루이웃",
     titleEn: "Punk Folk & Blues: Yoo Dong-hyuk X Kim Dongsan & Blueeewoot",
@@ -123,6 +128,7 @@ export const SHOWS: Show[] = [
     id: "space-hangang-2024",
     date: "2024-11-02",
     dateLabel: "2024.11.02",
+    dateLabelJa: "2024.11.02",
     year: "2024",
     title: "《이름을 모르는 먼 곳의 그대에게》 서울 쇼케이스",
     titleEn: "To You in a Distant Place… Seoul showcase",

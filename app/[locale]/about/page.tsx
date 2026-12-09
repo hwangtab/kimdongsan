@@ -13,7 +13,6 @@ import {
   getDictionary,
   isLocale,
   t,
-  tTitle,
   type Locale,
 } from "@/lib/i18n";
 import { aboutGraph } from "@/lib/schema";
@@ -194,7 +193,14 @@ export default async function AboutPage({
                 {release.year}
               </time>
               <div>
-                <p>{tTitle(locale, release.title, release.titleEn, release.titleJa)}</p>
+                <p>
+                  <LocalTitle
+                    locale={locale}
+                    ko={release.title}
+                    en={release.titleEn}
+                    ja={release.titleJa}
+                  />
+                </p>
                 <p className="mono mt-1 text-muted">
                   {t(locale, { ko: release.type, en: release.typeEn, ja: release.typeJa })} ·{" "}
                   {t(locale, { ko: release.role, en: release.roleEn, ja: release.roleJa })}

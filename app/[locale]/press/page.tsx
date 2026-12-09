@@ -185,7 +185,9 @@ export default async function PressPage({
                 <span className="block group-hover:text-signal">
                   {t(locale, { ko: item.label, en: item.labelEn, ja: item.labelJa })}
                 </span>
-                <span className="mono mt-1 block text-muted">{item.meta}</span>
+                <span className="mono mt-1 block text-muted">
+                  {locale === "ja" ? item.metaJa : item.meta}
+                </span>
               </span>
               <span aria-hidden="true" className="mono shrink-0 text-signal">↓</span>
             </a>

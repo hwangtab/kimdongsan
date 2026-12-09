@@ -41,8 +41,14 @@ export function TrackList({
       </div>
       <div>
         {tracks.map((track) => {
-          const title = track.title;
-          const titleAlt = locale === "ko" ? track.titleEn : track.title;
+          // The slider is announced by screen readers, so it has to use the
+          // same language as the page, not the Korean original.
+          const spokenTitle =
+            locale === "ko"
+              ? track.title
+              : locale === "ja"
+                ? track.titleJa
+                : track.titleEn;
           const note =
             locale === "ko"
               ? track.note
@@ -167,7 +173,9 @@ export function TrackList({
                   <div className="border border-line p-4">
                     <AudioPlayer
                       src={track.audio}
-                      title={`${title} — ${titleAlt}`}
+                      title={`${spokenTitle} — ${
+                        locale === "ko" ? track.titleEn : track.title
+                      }`}
                       peaks={peaks[String(track.no)] ?? []}
                       playLabel={labels.play}
                       pauseLabel={labels.pause}

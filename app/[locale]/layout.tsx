@@ -106,7 +106,8 @@ export async function generateMetadata({
       locale: OG_LOCALE[locale],
       title: dict.meta.homeTitle,
       description: dict.meta.description,
-      siteName: locale === "ja" ? SITE.nameJa : SITE.name,
+      siteName:
+        locale === "ko" ? SITE.name : locale === "ja" ? SITE.nameJa : SITE.nameEn,
       images: [{ url: "/images/og.jpg", width: 1200, height: 630 }],
     },
     twitter: {
