@@ -55,19 +55,21 @@ export const ALBUM = {
   coverSmall: "/images/album/cover-1000.jpg",
   melon: "https://www.melon.com/album/detail.htm?albumId=15166320",
   streaming: [
-    { label: "Melon", href: "https://www.melon.com/album/detail.htm?albumId=15166320" },
     {
       label: "Spotify",
-      href: "https://open.spotify.com/search/%EA%B9%80%EB%8F%99%EC%82%B0%EA%B3%BC%20%EB%B8%94%EB%A3%A8%EC%9D%B4%EC%9B%83",
+      href: "https://open.spotify.com/album/72M1t7o5uoJONq4uBiRIIK",
     },
     {
       label: "Apple Music",
-      href: "https://music.apple.com/kr/search?term=%EA%B9%80%EB%8F%99%EC%82%B0%EA%B3%BC%20%EB%B8%94%EB%A3%A8%EC%9D%B4%EC%9B%83",
+      href: "https://music.apple.com/kr/album/kim-dongsan-and-blue-eewoot/6835200942",
     },
     {
-      label: "YouTube",
-      href: "https://www.youtube.com/results?search_query=%EA%B9%80%EB%8F%99%EC%82%B0%EA%B3%BC+%EB%B8%94%EB%A3%A8%EC%9D%B4%EC%9B%83",
+      label: "YouTube Music",
+      href: "https://music.youtube.com/playlist?list=OLAK5uy_luB5cdY5Fubv5mJV8dPcVor1DFR0UxhL0",
     },
+    { label: "Melon", href: "https://www.melon.com/album/detail.htm?albumId=15166320" },
+    { label: "Bugs", href: "https://music.bugs.co.kr/album/20854741" },
+    { label: "Deezer", href: "https://www.deezer.com/album/1144813711" },
   ],
 };
 
