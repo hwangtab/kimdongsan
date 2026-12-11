@@ -190,11 +190,11 @@ export const SONG_STORIES: SongStory[] = [
     place: "서촌 궁중족발",
     placeEn: "Gungjung Jokbal, Seochon",
     placeJa: "西村のクンジュンジョクパル",
-    note: "임대료를 네 배로 올리겠다는 통보, 열두 차례의 강제집행, 그 과정에서 다친 남편. 가게를 지키려 모인 음악가·시인·신학생·여성들·다른 상인들. 김동산은 2018년 2월 그 가게에서 이 노래를 녹음했다.",
+    note: "임대료를 네 배로 올리겠다는 통보, 열두 차례의 강제집행, 그 과정에서 다친 남편. 가게를 지키려 모인 음악가·시인·신학생·여성들·다른 상인들. 김동산이 2018년 2월 그 가게에서 원테이크로 녹음한 라이브 클립은 유튜브에 공개됐다. 앨범에는 2026년 밴드와 스튜디오에서 새로 녹음한 버전이 실렸다.",
     noteEn:
-      "A rent demand four times the old rate, twelve forced evictions, and a husband injured in the process. Musicians, poets, seminary students, women and neighbouring shopkeepers who stood together to keep the restaurant open. Kim Dongsan recorded the song there in February 2018.",
+      "A rent demand four times the old rate, twelve forced evictions, and a husband injured in the process. Musicians, poets, seminary students, women and neighbouring shopkeepers who stood together to keep the restaurant open. Kim Dongsan recorded a one-take live clip there in February 2018; it was released on YouTube. The album version was newly recorded in the studio with the band in 2026.",
     noteJa:
-      "家賃を4倍に上げるという通告、12回の強制執行、その過程で負傷した夫。店を守ろうと集まったミュージシャン・詩人・神学生・女性たち・他の商店主たち。キム・ドンサンは2018年2月、その店でこの歌を録音した。",
+      "家賃を4倍に上げるという通告、12回の強制執行、その過程で負傷した夫。店を守ろうと集まったミュージシャン・詩人・神学生・女性たち・他の商店主たち。キム・ドンサンが2018年2月、その店でワンテイクで録音したライブクリップはYouTubeで公開された。アルバムには2026年、バンドとスタジオで新たに録音したバージョンが収録されている。",
     release: "2026 정규 1집 《김동산과 블루이웃》",
     releaseJa: "2026年 1stアルバム《キム・ドンサンとブルーイーウット》",
     releaseEn: "Kim Dongsan & Blueeewoot (2026)",

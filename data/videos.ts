@@ -65,4 +65,17 @@ export const VIDEOS: Video[] = [
     noteEn: "Performed in the restaurant that became the song.",
     noteJa: "歌の持ち主になった店で歌ったバージョン。",
   },
+  {
+    id: "y0D-6toey8k",
+    title: "돈으로 살 수 없는 것 @궁중족발",
+    titleEn: "What Money Cannot Buy @Gungjung Jokbal",
+    titleJa: "お金では買えないもの @クンジュンジョクパル",
+    venue: "서촌 궁중족발",
+    venueEn: "Gungjung Jokbal, Seochon",
+    venueJa: "西村のクンジュンジョクパル",
+    date: "2018.02",
+    note: "가게에서 원테이크로 녹음한 라이브 클립. 앨범 버전은 2026년 밴드와 스튜디오에서 새로 녹음했다.",
+    noteEn: "A one-take live clip recorded in the restaurant. The album version was newly recorded in the studio with the band in 2026.",
+    noteJa: "店でワンテイク録音したライブクリップ。アルバム版は2026年にバンドとスタジオで新たに録音した。",
+  },
 ];

@@ -95,6 +95,7 @@ export const CORRECTIONS = {
     "《김동산과 블루이웃》은 2026년 11월 17일 발매가 끝난 앨범입니다. ‘발매 예정’이 아닙니다.",
     "〈4인 가족〉은 2016년 5월에 만들어졌고, 노래에 나오는 강제퇴거는 그 뒤인 2016년 7월 18일입니다.",
     "〈돈으로 살 수 없는 것〉의 건물주는 월세 인상 요구를 부인했으므로, 인상 요구는 ‘부부에 따르면’으로 적어야 합니다.",
+    "〈돈으로 살 수 없는 것〉의 앨범 버전은 2026년 밴드와 스튜디오에서 새로 녹음한 것입니다. 2018년 2월 궁중족발에서 원테이크로 녹음한 것은 라이브 클립이며 유튜브에만 공개됐습니다.",
   ],
   en: [
     "\"Time\" is not about Kim Dongsan's father. It is about a watch repairman born in 1930 who worked in a Seokgwan Market alley (OhmyStar, 29 Oct 2018).",
@@ -104,6 +105,7 @@ export const CORRECTIONS = {
     "Kim Dongsan & Blueeewoot was released on 17 November 2026. It is not forthcoming.",
     "\"Four-Person Family\" was written in May 2016; the eviction it describes came later, on 18 July 2016.",
     "The landlord in \"What Money Cannot Buy\" denied raising the rent, so the demand has to be attributed: \"according to the couple\".",
+    "The album version of \"What Money Cannot Buy\" was newly recorded in the studio with the band in 2026. The one-take recording made at Gungjung Jokbal in February 2018 is a live clip, released only on YouTube.",
   ],
   ja: [
     "〈時間〉はキム・ドンサンの父ではなく、ソクグァン市場の時計店の時計修理職人（1930年生まれ）の物語です。（オーマイスター 2018.10.29）",
@@ -113,5 +115,6 @@ export const CORRECTIONS = {
     "《キム・ドンサンとブルーイーウット》は2026年11月17日に発売済みのアルバムです。「発売予定」ではありません。",
     "〈4人家族〉は2016年5月につくられ、歌に登場する強制退去はその後の2016年7月18日です。",
     "〈お金では買えないもの〉の建物の持ち主は家賃値上げ要求を否定しているため、値上げ要求は「夫妻によれば」と記す必要があります。",
+    "〈お金では買えないもの〉のアルバム版は2026年、バンドとスタジオで新たに録音したものです。2018年2月にクンジュンジョクパルでワンテイクで録音したものはライブクリップで、YouTubeにのみ公開されています。",
   ],
 } as const;

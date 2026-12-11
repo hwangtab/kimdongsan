@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             : undefined;
 
     // No <video:video> here: Naver's sitemap parser rejects the extension
-    // ("형식이 올바르지 않습니다"). The four YouTube performances are declared
+    // ("형식이 올바르지 않습니다"). The five YouTube performances are declared
     // as VideoObject JSON-LD on /live instead, which Google reads anyway.
     return LOCALES.map((locale) => ({
       url: `${base}/${locale}${path}`,
