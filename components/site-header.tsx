@@ -55,7 +55,12 @@ export function SiteHeader({
 
   const rest = pathname.replace(/^\/(ko|en|ja)/, "") || "";
   const localeHref = (l: Locale) => `/${l}${rest}`;
-  const shortLabel: Record<Locale, string> = { ko: "KO", en: "EN", ja: "JA" };
+  // Each button names its language in that language: "KO/EN/JA" is not
+  // self-explanatory to a reader who arrived in Japanese.
+  const localeLabel: Record<Locale, string> = { ko: "한국어", en: "English", ja: "日本語" };
+  // At the md breakpoint the nav is already full; the full language name only
+  // fits from lg up.
+  const localeShort: Record<Locale, string> = { ko: "KO", en: "EN", ja: "JA" };
 
   const items = [
     { href: `/${locale}/album`, label: nav.album },
@@ -118,7 +123,8 @@ export function SiteHeader({
                       : "border-line text-muted hover:border-signal hover:text-signal"
                   }`}
                 >
-                  {shortLabel[l]}
+                  <span className="lg:hidden">{localeShort[l]}</span>
+                  <span className="hidden normal-case lg:inline">{localeLabel[l]}</span>
                 </Link>
               ))}
             </span>
@@ -140,7 +146,8 @@ export function SiteHeader({
                       : "border-line text-muted"
                   }`}
                 >
-                  {shortLabel[l]}
+                  <span className="lg:hidden">{localeShort[l]}</span>
+                  <span className="hidden normal-case lg:inline">{localeLabel[l]}</span>
                 </Link>
               ))}
             </span>

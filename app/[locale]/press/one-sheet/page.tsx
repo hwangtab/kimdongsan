@@ -51,7 +51,11 @@ export default async function OneSheetPage({
           <div className="one-sheet-cover w-24 shrink-0 md:w-28">
             <Image
               src={ALBUM.coverSmall}
-              alt=""
+              alt={t(locale, {
+                ko: `정규 1집 《${ALBUM.title}》 커버`,
+                en: `Cover of ${ALBUM.titleEn}`,
+                ja: `1stアルバム《${ALBUM.titleJa}》のカバー`,
+              })}
               width={500}
               height={500}
               className="h-auto w-full border border-line"

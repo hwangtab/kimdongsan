@@ -390,7 +390,7 @@ export const TRACKS: Track[] = [
     noteEn:
       "At nine he heard his grandfather's funeral song and kept it in his ear. At twenty-four he took up the bell and drum and sang the road through twelve gates. An oral history of a Yangpyeong bier singer, set against the traditional funeral song.",
     noteJa:
-      "9歳で祖父の喪輿の歌を聴いて耳に納めた人が、24歳で鈴と太鼓を手に取り、十二の門へ行く道を歌う。楊平の喪輿歌い手の口述の人生が、伝統的な喪輿歌の上に重なる。",
+      "9歳で祖父の喪輿の歌を聴いて耳に納めた人が、24歳で鈴と太鼓を手に取り、十二の門へ行く道を歌う。楊平の喪輿歌い手の口述の人生が、伝統的な喪輿歌に重なる。",
     ingredient: "양평의 상여소리꾼",
     ingredientEn: "A bier singer in Yangpyeong",
     ingredientJa: "楊平の喪輿歌い手",

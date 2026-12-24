@@ -248,7 +248,7 @@ export const SONG_STORIES: SongStory[] = [
     noteEn:
       "At nine he heard his grandfather's bier song and kept it in his ear. At twenty-four he asked for the bell and drum and sang the road through twelve gates. An oral life of a Yangpyeong bier singer, set over the traditional funeral song. It closes: 'Now that it has come to me, the other side of the gate is the next world.'",
     noteJa:
-      "9歳で祖父の喪輿の歌を聴いて耳に納めた人が、24歳で鈴と太鼓を求めて十二の門へ行く道を歌った。楊平の喪輿歌い手の口述の人生が、伝統的な喪輿歌の上に重なる。最後の節はこう閉じる —「今、私の番になってみれば、門の外がこの世の外だ」。",
+      "9歳で祖父の喪輿の歌を聴いて耳に納めた人が、24歳で鈴と太鼓を求めて十二の門へ行く道を歌った。楊平の喪輿歌い手の口述の人生が、伝統的な喪輿歌に重なる。最後の節はこう閉じる —「今、私の番になってみれば、門の外がこの世の外だ」。",
     release: "2026 정규 1집 《김동산과 블루이웃》",
     releaseJa: "2026年 1stアルバム《キム・ドンサンとブルーイーウット》",
     releaseEn: "Kim Dongsan & Blueeewoot (2026)",

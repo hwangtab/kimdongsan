@@ -211,7 +211,7 @@ export const ja: Dictionary = {
     bioEyebrow: "バイオ",
     bioTitle: "コピーして使う紹介",
     bioNote:
-      "長さに合わせて選んでお使いください。英語と日本語は上の言語ボタンで切り替えられます。",
+      "長さに合わせて選んでお使いください。韓国語・英語・日本語は上の言語ボタンで切り替えられます。",
     pitchCmd: "type ひとこと紹介.txt",
     pitchTitle: "記事用の文",
     pitchNote: "コピーしてそのまま使えます。以下は事実確認用です。",

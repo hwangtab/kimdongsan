@@ -230,7 +230,12 @@ export function eventNode(locale: Locale) {
     performer: { "@id": id.group },
     organizer: {
       "@type": "Organization",
-      name: SITE.studio.name,
+      name:
+        locale === "ko"
+          ? SITE.studio.name
+          : locale === "ja"
+            ? SITE.studio.nameJa
+            : SITE.studio.nameEn,
       url: SITE.studio.url,
     },
     offers: [
@@ -318,7 +323,7 @@ export function websiteNode(locale: Locale) {
     name:
       locale === "ko" ? SITE.name : locale === "ja" ? SITE.nameJa : SITE.nameEn,
     alternateName: locale === "ko" ? SITE.nameEn : SITE.name,
-    inLanguage: ["ko", "en"],
+    inLanguage: ["ko", "en", "ja"],
     publisher: { "@id": id.group },
   };
 }
