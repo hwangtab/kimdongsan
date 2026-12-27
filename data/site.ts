@@ -177,9 +177,9 @@ export const MEMBERS = [
     role: "드럼",
     roleEn: "Drums",
     roleJa: "ドラム",
-    note: "록 밴드 활동을 거쳐 온 드러머.",
-    noteEn: "A drummer who came up through rock bands.",
-    noteJa: "ロックバンドを経てきたドラマー。",
+    note: "수원에서 드럼을 가르치며 라이브 세션과 레코딩으로 활동하는 드러머.",
+    noteEn: "A Suwon-based drummer who teaches drums and works in live sessions and recording.",
+    noteJa: "水原でドラムを教えながら、ライブセッションとレコーディングで活動するドラマー。",
     photo: "/images/band/member-4.jpg",
   },
 ];
