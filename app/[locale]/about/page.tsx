@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BIOS, MEMBERS, PRINCIPLES, SITE, TIMELINE } from "@/data/site";
+import { BIOS, GUESTS, MEMBERS, PRINCIPLES, SITE, TIMELINE } from "@/data/site";
 import { DISCOGRAPHY } from "@/data/discography";
 import { SONG_STORIES } from "@/data/songs";
 import { QUOTES } from "@/data/press";
@@ -253,6 +253,26 @@ export default async function AboutPage({
                   </p>
                 )}
               </div>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="mt-10 text-mid">{dict.about.guestsTitle}</h3>
+        <p className="longform mt-2 max-w-2xl text-muted">
+          {dict.about.guestsNote}
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {GUESTS.map((guest) => (
+            <div key={guest.name} className="border border-line px-3 py-3">
+              <p className="text-mid leading-none">
+                {t(locale, { ko: guest.name, en: guest.nameEn, ja: guest.nameJa })}
+              </p>
+              <p className="mono mt-2 text-signal">
+                {t(locale, guest.role)}
+              </p>
+              <p className="mono mt-1 text-muted">
+                {t(locale, guest.note)}
+              </p>
             </div>
           ))}
         </div>

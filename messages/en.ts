@@ -55,7 +55,7 @@ export const en: Dictionary = {
     title: "Kim Dongsan\n& Blueeewoot",
     latin: "Kim Dongsan & Blueeewoot",
     lead: "He meets a person, listens to their story,\nand makes a song on the spot.",
-    body: "What began in 2010 in a Suwon park with a ramen box reading 'Songs commissioned — 1,000 won only' became the first album from a band that has played together for seven years. All eight tracks are played by four people — folk at the root, reaching into blues, jazz and rock.",
+    body: "What began in 2010 in a Suwon park with a ramen box reading 'Songs commissioned — 1,000 won only' became the first album from a band that has played together for seven years. All eight tracks, 45 minutes, are played by four people. The band started out in folk; on this record drums, bass, Hammond organ and electric guitar carry every song, with alto saxophone and trumpet on three tracks and tenor saxophone and double bass on 'Time'.",
     ctaAlbum: "Listen to the album",
     ctaShow: "See the 12.04 showcase",
     ticker: [
@@ -84,14 +84,14 @@ export const en: Dictionary = {
     aboutEyebrow: "The method",
     aboutTitle: "He listens first",
     aboutBody:
-      "What people want from a song is different every time, and in the end much the same. A whole life is a work of art.",
+      "What people want from a song is different every time, and in the end much the same. He believes there is art in anyone's life.",
     aboutCta: "The method and the people",
     listenAlbum: "View the album",
   },
   album: {
     eyebrow: "Debut album",
     title: "Kim Dongsan & Blueeewoot",
-    lead: "What people want from a song differs, but this band's songs belong to wildly different genres. Folk, blues and jazz take turns across one album.",
+    lead: "The band started out in folk, but this album is scored for a rock band. All eight tracks are carried by drums, bass, Hammond organ and electric guitar; alto saxophone and trumpet join three songs, and tenor saxophone and double bass join 'Time'.",
     menuPrompt: "type menu.txt",
     menuTitle: "Menu",
     menuNo: "No",
@@ -115,7 +115,7 @@ export const en: Dictionary = {
       " — the commissioned-song practice he began in 2010, his timeline, discography and the band",
     latin: "KIM DONGSAN · SONGWRITER",
     shopCredit: "Long Player · Voice of the People, 2018",
-    lead: "He finds the person who needs a song, listens, and makes one on the spot.",
+    lead: "He believes there is art in anyone's life. He finds the person who needs a song, listens, and makes one on the spot.",
     bioTitle: "Meeting people",
     methodEyebrow: "The method",
     methodTitle: "An interview and a jam at once",
@@ -154,6 +154,8 @@ export const en: Dictionary = {
     discographyTitle: "Discography",
     membersNote:
       "2026 marks seven years as a band. They have played together in Korea and abroad; this is their first full-length album.",
+    guestsTitle: "The players who joined",
+    guestsNote: "Four guests played on this album.",
     longPlayerEyebrow: "Suwon",
     longPlayerTitle: "Long Player",
     longPlayerBody:
@@ -192,7 +194,7 @@ export const en: Dictionary = {
     mapNaver: "Naver Map",
     mapKakao: "Kakao Map",
     onSaleNote: "Online sales close at midnight the day before the show. Tickets (QR) are sent by email.",
-    pastShowNote: "The December 4 show closed with an audience of about 150. Photos and video from the night will be posted as they are prepared.",
+    pastShowNote: "The December 4 show closed with an audience of about 150. Photos from the night are below.",
     galleryTitle: "From the showcase",
     galleryNote: "Youth Culture Space ju, 4 December 2026 — the release showcase, with about 150 people in the room. Photographs by Kim Han-ul.",
     videosEyebrow: "Video",
@@ -231,7 +233,7 @@ export const en: Dictionary = {
     faq: [
       {
         q: "What is a commissioned song?",
-        a: "Kim Dongsan meets the person who needs a song, interviews them for 10 to 30 minutes, and writes and performs the song on the spot in 20 minutes to two hours. It began in 2010 in a Suwon park, with a ramen box reading 'Songs commissioned — 1,000 won only'.",
+        a: "Kim Dongsan believes there is art in anyone's life. He meets the person who needs a song, interviews them for 10 to 30 minutes, and writes and performs the song on the spot in 20 minutes to two hours. It began in 2010 in a Suwon park, with a ramen box reading 'Songs commissioned — 1,000 won only'.",
       },
       {
         q: "Who is Kim Dongsan & Blueeewoot?",
@@ -242,7 +244,7 @@ export const en: Dictionary = {
         a: "Kim Dongsan & Blueeewoot was released on 17 November 2026 on the Afternoon label. Eight tracks, 45 minutes 5 seconds.",
       },
       {
-        q: "Where is the release showcase?",
+        q: "Where was the release showcase?",
         a: "4 December 2026 at 8pm, at Dali Small Theater, Youth Culture Space ju, 49 World Cup buk-ro 2-gil, Mapo-gu, Seoul. 200 general-admission seats, 90 minutes.",
       },
       {
